@@ -1,0 +1,2064 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merry Christmas Panisara</title>
+<meta name="claude:search" content="An animated Christmas card for a phone: a tall Christmas tree drawn from a repeating name builds itself from falling letters under an aurora sky with a full moon, a flying Santa and heart fireworks. Three gift boxes open into a snow globe with a photo, a jukebox that picks a song when you drop a coin, and a wish coupon. Also known as an interactive e-card or ASCII art greeting.">
+<meta name="robots" content="noindex">
+<meta name="description" content="แตะกล่องของขวัญเพื่อเปิด 🎁">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Merry Christmas">
+<meta property="og:description" content="แตะกล่องของขวัญเพื่อเปิด 🎁">
+<meta property="og:image" content="https://juppajupjoy.github.io/xmas-gift-for-you/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ต้นคริสต์มาสกับกล่องของขวัญ 3 กล่อง">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://juppajupjoy.github.io/xmas-gift-for-you/preview.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Sarabun:wght@400;600&family=Mali:wght@600;700&family=Itim&family=Anuphan&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f6f1ea;--paper:#fbf8f3;--dark:#211c33;--red:#c8243b;--pink:#ee7caa;--warm:#fff3d6}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:linear-gradient(#05071c 0,#05071c 50%,#262d68 50%,#262d68 100%);color:var(--ink);font:16px/1.55 Sarabun,"Noto Sans Thai",sans-serif;overflow:hidden;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none}
+button,a{font:inherit;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--warm);outline-offset:3px}
+
+.bar{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:calc(8px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 4px max(16px,env(safe-area-inset-left,0px));position:relative;z-index:2}
+.ctl{display:flex;gap:8px}
+.ctl button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgb(255 255 255/.22);background:rgb(255 255 255/.07);color:var(--ink);font-size:14px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+
+.stage{position:relative;flex:1;min-height:0;overflow:hidden}
+.stage canvas{position:absolute;display:block;pointer-events:none}
+#bg,#cv{inset:0;width:100%;height:100%}
+#cv{pointer-events:auto;touch-action:none}
+.aur{position:absolute;left:-20px;right:-20px;top:0;pointer-events:none;opacity:0;transition:opacity 2.2s}
+.aur canvas{inset:0;width:100%;height:100%}
+.stage.lit .aur{opacity:1}
+#aur{animation:aur1 13s ease-in-out infinite alternate}
+#aur2{animation:aur2 10s ease-in-out infinite alternate}
+@keyframes aur1{from{transform:translateX(-16px);opacity:.7}to{transform:translateX(16px);opacity:1}}
+@keyframes aur2{from{transform:scaleX(-1) translate(-20px,3%);opacity:.25}to{transform:scaleX(-1) translate(20px,6%);opacity:.7}}
+#rays,#rays2{opacity:0;transition:opacity 1s}
+.stage.star #rays{opacity:.62;animation:spinr 52s linear infinite}
+.stage.star #rays2{opacity:.32;animation:spinr2 33s linear infinite,breathe 2.8s ease-in-out infinite alternate}
+@keyframes spinr{to{transform:rotate(360deg)}}
+@keyframes spinr2{from{transform:rotate(17deg) scale(.8)}to{transform:rotate(-343deg) scale(.8)}}
+@keyframes breathe{from{opacity:.2}to{opacity:.45}}
+
+/* กล่องของขวัญ */
+.gift{position:absolute;border:0;padding:0;background:none;border-radius:12px;touch-action:manipulation}
+.gift .gs{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 100%;transition:scale .15s}
+.stage:not(.gin) .gift{visibility:hidden}
+.stage.gin .gift{animation:drop .9s cubic-bezier(.25,1.45,.45,1) calc(var(--n)*.17s) both}
+@keyframes drop{0%{opacity:0;transform:translateY(-120%) scale(.7)}45%{opacity:1}100%{transform:none}}
+.gift:not(.opened) .gs{animation:wig 4.4s ease-in-out calc(var(--n)*1.45s + 3s) infinite}
+@keyframes wig{0%,78%,100%{transform:none}82%{transform:rotate(-5deg) translateY(-3px)}86%{transform:rotate(4deg)}90%{transform:rotate(-3deg)}94%{transform:rotate(1.5deg)}}
+.gift:active .gs{scale:.93}
+.gs .lid{transition:transform .7s cubic-bezier(.3,1.7,.5,1)}
+.gift.opened .lid{transform:translate(var(--lx),var(--ly)) rotate(-16deg)}
+.gs .beam{opacity:0;transition:opacity .6s}
+.gift.opened .beam{opacity:1;animation:beam 2.6s ease-in-out infinite}
+@keyframes beam{50%{opacity:.55}}
+.gs .shine{animation:shine 5.2s ease-in-out calc(var(--n)*1.7s + 4s) infinite}
+@keyframes shine{0%,72%{transform:none}100%{transform:translateX(var(--sw))}}
+.gs .spk path{transform-box:fill-box;transform-origin:center;opacity:0;animation:spk 2.6s ease-in-out infinite}
+.gs .spk path:nth-child(2){animation-delay:.9s}.gs .spk path:nth-child(3){animation-delay:1.7s}
+@keyframes spk{0%,100%{opacity:0;transform:scale(.2)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+
+.merry{position:absolute;left:0;right:0;bottom:4px;margin:0;text-align:center;font:400 clamp(30px,8.8vw,44px)/1.35 Pacifico,cursive;white-space:nowrap;pointer-events:none}
+.merry span{display:inline-block;opacity:0;color:#ff3349;text-shadow:0 0 18px rgb(255 40 60/.6),0 2px 0 rgb(110 10 25/.7)}
+.merry span.w2{color:#3fd273;text-shadow:0 0 18px rgb(50 210 110/.55),0 2px 0 rgb(10 70 35/.7)}
+.merry span.sp{width:.28em}
+.merry.on span{animation:pop .7s cubic-bezier(.34,1.7,.6,1) calc(var(--i)*65ms) both}
+.merry.on{animation:float 4s ease-in-out 2.2s infinite}
+@keyframes pop{0%{opacity:0;transform:translateY(.8em) scale(.3)}70%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:none}50%{transform:translateY(-5px)}}
+.mus.on{background:rgb(255 163 207/.18);border-color:rgb(255 163 207/.6)}
+.mus.nudge{animation:nudge 2.2s ease-in-out infinite}
+@keyframes nudge{0%,100%{box-shadow:0 0 0 0 rgb(255 163 207/0)}50%{box-shadow:0 0 0 6px rgb(255 163 207/.22)}}
+@media (prefers-reduced-motion:reduce){.merry.on span{animation:none;opacity:1}.merry.on{animation:none}.mus.nudge{animation:none}}
+.hint{margin:0;text-align:center;font-size:14px;opacity:.75;padding:4px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+
+/* การ์ด */
+.veil{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:16px;background:rgb(8 9 24/.74);opacity:0;pointer-events:none;transition:opacity .25s}
+.veil.on{opacity:1;pointer-events:auto}
+.card{width:min(100%,380px);max-height:100%;overflow:auto;background:var(--paper);color:var(--dark);border-radius:18px;padding:22px 20px 20px;text-align:center;box-shadow:0 24px 60px rgb(0 0 0/.5);transform:translateY(16px) scale(.97);transition:transform .3s}
+.veil.on .card{transform:none}
+.card h2{margin:0 0 12px;font:700 23px/1.4 Mali,Sarabun,sans-serif;color:var(--red)}
+.card h2 .from{display:block;margin-top:2px;font-size:16px;font-weight:600;color:#b0567f}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.row>*{flex:1 1 120px;min-height:46px;display:grid;place-items:center;border-radius:999px;border:0;font-weight:600;text-decoration:none}
+.close{background:var(--red);color:#fff}
+.ghost{background:#eee8f2;color:var(--dark)}
+.go{background:var(--dark);color:#fff}
+
+/* ลูกแก้วหิมะ */
+.card.pc{background:none;box-shadow:none;padding:6px 0;overflow:visible}
+.globe{position:relative;display:block;margin:0 auto;padding:0;border:0;background:none;width:min(100%,340px,calc((100vh - 120px)*.829));aspect-ratio:340/410;touch-action:manipulation;transform-origin:50% 94%}
+@supports (height:100svh){.globe{width:min(100%,340px,calc((100svh - 120px)*.829))}}
+.globe:focus-visible{outline-offset:6px;border-radius:24px}
+.glb-in{position:absolute;left:5.88%;top:3.41%;width:88.24%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#1b2260;isolation:isolate}
+.glb-in img{position:absolute;left:0;top:0;width:100%;height:auto;max-width:none;display:block}
+.glb-in svg,.glb-in canvas,.glb-fog{position:absolute;inset:0;width:100%;height:100%}
+.glb-fog{background:radial-gradient(circle at 50% 60%,#fff,#dbe5ff);opacity:0}
+.glb-fx{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.veil.dk{background:rgb(8 9 24/.9)}
+.glb-msg text{font:400 15px Anuphan,Sarabun,sans-serif;fill:#33406f;text-anchor:middle}
+.glb-b{animation:tw 1.8s ease-in-out infinite;animation-delay:calc(var(--k)*-.43s)}
+.globe.dev{animation:globin .75s cubic-bezier(.3,1.4,.6,1) both}
+.globe.dev .glb-fog{animation:gfog 2.8s ease-out both}
+.globe.shk{animation:gshake .75s ease-in-out both}
+.globe.shk .glb-fog{animation:gpuff 1.8s ease-out both}
+@keyframes gpuff{0%{opacity:0}18%{opacity:.6}100%{opacity:0}}
+@keyframes globin{from{opacity:0;transform:translateY(50px) scale(.82)}to{opacity:1;transform:none}}
+@keyframes gfog{0%,18%{opacity:1}100%{opacity:0}}
+@keyframes gshake{0%,100%{transform:none}15%{transform:rotate(-6deg) translateX(-7px)}35%{transform:rotate(6deg) translateX(8px)}55%{transform:rotate(-4deg) translateX(-5px)}75%{transform:rotate(2.5deg) translateX(3px)}}
+
+/* ตู้เพลง */
+.card.jb{padding:14px 14px 18px}
+.juke{position:relative;width:min(100%,300px,calc((100vh - 150px)*.84));margin:0 auto}
+@supports (height:100svh){.juke{width:min(100%,300px,calc((100svh - 150px)*.84))}}
+.jk{display:block;width:80%;height:auto;margin-left:0;overflow:visible;transform-origin:50% 100%;transition:margin-left .7s cubic-bezier(.3,1.3,.5,1)}
+.juke.playing .jk{margin-left:10%}
+.jk .bl{animation:tw 1.8s ease-in-out infinite;animation-delay:calc(var(--k)*-.31s)}
+@keyframes tw{0%,100%{opacity:.5}50%{opacity:1}}
+.jk .bh{opacity:0;transition:opacity .4s}
+.juke.playing .bl{animation:chase .7s linear infinite;animation-delay:calc(var(--k)*.1s - 2s)}
+@keyframes chase{0%,38%{opacity:1}40%,100%{opacity:.3}}
+.juke.playing .bh{opacity:.45}
+.jk .rec{animation:spin 1.8s linear infinite paused}
+.juke.playing .rec{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.jk .arm{transform:rotate(-6deg);transition:transform 1s cubic-bezier(.45,0,.2,1)}
+.juke.playing .arm{transform:rotate(32deg)}
+.jk .wglow{opacity:0;transition:opacity .8s}
+.juke.playing .wglow{opacity:1;animation:glowp 1.9s ease-in-out infinite}
+@keyframes glowp{50%{opacity:.55}}
+.jk .mq-run{opacity:0}
+.juke.playing .mq-idle{opacity:0}
+.juke.playing .mq-run{opacity:1;animation:mq 11s linear infinite}
+@keyframes mq{from{transform:translateX(186px)}to{transform:translateX(var(--mqw,-280px))}}
+.jk .sl>rect{fill:#fff;stroke:#e6deee;transition:fill .06s,stroke .06s}
+.jk .sl .sk{fill:#c8243b}
+.jk .sl.on>rect{fill:#ffd6e6;stroke:#ee7caa}
+.jk .sl .ic{transform-box:fill-box;transform-origin:center;transition:transform .15s}
+.jk .sl.on .ic{transform:scale(1.18)}
+.juke.playing .sl.on .ic{animation:icb .45s ease-in-out infinite alternate}
+@keyframes icb{from{transform:scale(1.1)}to{transform:translateY(-1.5px) scale(1.28)}}
+.juke.playing .sl.on{animation:selb .9s steps(1,end) infinite}
+@keyframes selb{50%{opacity:.45}}
+.jk .slothint{animation:sh 1.4s ease-in-out infinite}
+@keyframes sh{0%,100%{opacity:0}50%{opacity:.95}}
+.juke.playing .slothint{animation:none;opacity:0}
+.jk .grill{transform-box:fill-box;transform-origin:center}
+.juke.playing .grill{animation:thump .45s ease-in-out infinite alternate}
+@keyframes thump{to{transform:scale(1.02,1.22)}}
+.jk .jstar{transform-box:fill-box;transform-origin:center;animation:jst 2.6s ease-in-out infinite}
+@keyframes jst{50%{transform:scale(1.14) rotate(10deg)}}
+.juke.playing .jk{animation:boogie .9s ease-in-out infinite}
+@keyframes boogie{0%,100%{transform:rotate(-1.3deg)}50%{transform:rotate(1.3deg) translateY(-2px)}}
+.nt{position:absolute;top:13%;font:700 26px/1 Sarabun,sans-serif;color:var(--red);opacity:0;pointer-events:none}
+.juke.playing .nt{animation:noteup 2.8s ease-out infinite}
+.nt:nth-of-type(1){left:6%}.nt:nth-of-type(2){left:24%;animation-delay:.7s!important;color:#2f8f5b}.nt:nth-of-type(3){left:46%;animation-delay:1.4s!important;color:#e0a12a}.nt:nth-of-type(4){left:64%;animation-delay:2.1s!important;color:#2f8f5b}
+@keyframes noteup{0%{opacity:0;transform:translateY(10px) rotate(-10deg)}20%{opacity:1}100%{opacity:0;transform:translateY(-70px) rotate(14deg)}}
+.coin{position:absolute;right:0;top:calc(74.9% - 26px);width:52px;height:52px;padding:0;border:0;border-radius:50%;background:none;touch-action:none;cursor:grab;z-index:2;transition:translate .45s cubic-bezier(.3,1.5,.6,1)}
+.coin .face{position:relative;display:grid;place-items:center;width:100%;height:100%;overflow:hidden;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7cf 0 7%,#ffd451 32%,#e0a12a 76%,#b47710 100%);box-shadow:inset 0 0 0 3px #f7c948,inset 0 0 0 5px #c98a1e,0 4px 8px rgb(90 50 0/.4);font:400 15px/1 Pacifico,cursive;color:#9a6410;text-shadow:0 1px 0 #ffe9a3;animation:bob 2.4s ease-in-out infinite}
+.coin .face::after{content:"";position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 40%,rgb(255 255 255/.8) 50%,transparent 60%);transform:translateX(-120%);animation:glint 2.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-6px) rotate(7deg)}}
+@keyframes glint{60%,100%{transform:translateX(120%)}}
+.coin.drag{transition:none;cursor:grabbing}
+.coin.drag .face{animation:none;transform:scale(1.12)}
+.coin.in{transition:translate .4s cubic-bezier(.5,0,.8,.7);pointer-events:none}
+.coin.in .face{animation:coinin .5s ease-in forwards}
+@keyframes coinin{0%{transform:scale(1.05)}60%{transform:scale(.16,.66);opacity:1}100%{transform:scale(.1,.6);opacity:0}}
+.coin.gone{visibility:hidden}
+.arr{position:absolute;right:56px;top:calc(74.9% - 11px);font-size:15px;line-height:22px;color:#e0a12a;pointer-events:none;animation:arr 1.1s ease-in-out infinite}
+@keyframes arr{50%{transform:translateX(-6px)}}
+.juke.playing .arr{visibility:hidden}
+.tap{position:absolute;left:40%;top:30%;z-index:3;padding:6px 14px;border-radius:999px;background:#ee7caa;color:#fff;font:400 15px/1.3 Itim,cursive;white-space:nowrap;pointer-events:none;box-shadow:0 4px 10px rgb(0 0 0/.3);transform:translateX(-50%);animation:ythb 1.2s ease-in-out infinite}
+.yt-in{animation:ytin .5s cubic-bezier(.3,1.5,.6,1) both}
+.juke{transition:width .6s cubic-bezier(.3,1.2,.5,1)}
+.jb.vid .juke{width:min(100%,300px,calc((100vh - 380px)*.84))}
+@supports (height:100svh){.jb.vid .juke{width:min(100%,300px,calc((100svh - 380px)*.84))}}
+.juke.playing.hold .sl.on,.juke.playing.hold .sl.on .ic,.juke.playing.hold .jk,.juke.playing.hold .rec,.juke.playing.hold .grill,.juke.playing.hold .bl,.juke.playing.hold .mq-run{animation-play-state:paused}
+.juke.hold .nt{animation:none}
+.juke.hold .arm{transform:rotate(14deg)}
+.ytbox{display:grid;grid-template-rows:0fr;margin-top:0;transition:grid-template-rows .6s cubic-bezier(.3,1.2,.5,1),margin-top .6s}
+.jb.vid .ytbox{grid-template-rows:1fr;margin-top:12px}
+.ytclip{min-height:0;overflow:hidden;padding:6px;margin:-6px;visibility:hidden;transition:visibility 0s .6s}
+.jb.vid .ytclip{visibility:visible;transition-delay:0s}
+.ytscr{position:relative;height:210px;padding:5px;border-radius:16px;background:linear-gradient(90deg,#ffe28a,#f2b33d 50%,#c98a1e);box-shadow:0 6px 14px rgb(90 20 30/.22)}
+.ytscr::before{content:"กำลังโหลดเพลง…";position:absolute;inset:5px;display:grid;place-items:center;border-radius:11px;background:#231a33;color:#ffe98f;font:400 15px/1 Itim,cursive}
+.ytscr iframe{position:relative;display:block;width:100%;height:100%;border:0;border-radius:11px;background:#000}
+.ytscr.ask{animation:askp 1.2s ease-in-out infinite}
+@keyframes askp{50%{box-shadow:0 0 0 5px rgb(238 124 170/.5),0 6px 14px rgb(90 20 30/.22)}}
+.ythint{position:absolute;left:50%;top:12px;z-index:1;margin:0;padding:6px 14px;border-radius:999px;background:#ee7caa;color:#fff;font:400 15px/1.3 Itim,cursive;white-space:nowrap;pointer-events:none;transform:translateX(-50%);box-shadow:0 4px 10px rgb(0 0 0/.3);animation:ythb 1.2s ease-in-out infinite}
+@keyframes ythb{50%{transform:translateX(-50%) translateY(-3px)}}
+@keyframes ytin{from{opacity:0;transform:translateY(10px) scale(.9)}}
+
+/* คูปอง */
+.wish{width:100%;min-height:96px;border:1.5px solid #d9d0e2;border-radius:12px;padding:10px 12px;font:600 17px/1.5 Mali,Sarabun,sans-serif;color:var(--dark);background:#fff;resize:none;-webkit-user-select:text;user-select:text}
+.wish:focus{outline:2px solid var(--pink);border-color:transparent}
+.ticket{position:relative;margin:4px 0 12px;padding:18px 18px 16px;border-radius:12px;background:#ffe6ef;border:2px dashed var(--pink);
+  -webkit-mask:radial-gradient(circle at 0 50%,#0000 11px,#000 12px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 11px,#000 12px) right/51% 100% no-repeat;
+  mask:radial-gradient(circle at 0 50%,#0000 11px,#000 12px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 11px,#000 12px) right/51% 100% no-repeat}
+.sent{margin:-4px 0 0;font:400 15px/1.4 Itim,cursive;color:#8d86a0}
+.sent.ok{color:#2f8f5b}
+.tk-w{margin:0;font:700 24px/1.45 Mali,Sarabun,sans-serif;color:var(--dark);overflow-wrap:anywhere}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="ctl">
+    <button id="mus" class="mus nudge" aria-pressed="false">♪ เปิดเพลง</button>
+    <button id="replay">เล่นใหม่</button>
+  </div>
+</header>
+
+<div class="stage" id="stage">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div class="aur" id="aurw" aria-hidden="true"><canvas id="aur"></canvas><canvas id="aur2"></canvas></div>
+  <canvas id="rays" aria-hidden="true"></canvas><canvas id="rays2" aria-hidden="true"></canvas>
+  <canvas id="cv" aria-label="ต้นคริสต์มาสที่วาดด้วยตัวอักษร ประดับลูกบอล ไฟกะพริบ และดาวส่องแสงบนยอด ใต้ท้องฟ้าแสงเหนือ"></canvas>
+  <p class="merry" id="merry" aria-label="Merry Christmas">Merry Christmas</p>
+</div>
+<p class="hint">แตะกล่องของขวัญเพื่อเปิด</p>
+
+<div class="veil" id="veil">
+  <section class="card pc" id="c0" role="dialog" aria-modal="true" aria-label="ลูกแก้วหิมะ" hidden>
+    <button class="globe" id="globe" aria-label="ลูกแก้วหิมะ ข้างในเป็นรูปคู่ถ่ายหน้ากระจก ชูสองนิ้ว บนหิมะเขียนว่า ดีใจที่ได้เจอฟิวนะ Merry Christmas ครับ แตะเพื่อเขย่าให้หิมะฟุ้ง">
+      <span class="glb-in"><img id="polImg" data-src="photo.jpg" alt=""><svg class="glb-deco" viewBox="0 0 300 300" aria-hidden="true"><defs>
+<linearGradient id="gT" x1="0" x2="1"><stop offset="0" stop-color="#3fae6f"/><stop offset=".5" stop-color="#1f7a4a"/><stop offset="1" stop-color="#0f4a2e"/></linearGradient>
+<radialGradient id="gBr" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffd0d6"/><stop offset=".35" stop-color="#ee3a50"/><stop offset="1" stop-color="#8a0f22"/></radialGradient>
+<radialGradient id="gBg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fffbe0"/><stop offset=".35" stop-color="#ffcf4a"/><stop offset="1" stop-color="#a8680e"/></radialGradient>
+<radialGradient id="gBb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e8f4ff"/><stop offset=".35" stop-color="#5aa4ff"/><stop offset="1" stop-color="#1b4a9c"/></radialGradient>
+<radialGradient id="gBp" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff0f7"/><stop offset=".35" stop-color="#ff86bd"/><stop offset="1" stop-color="#a02a66"/></radialGradient>
+<radialGradient id="gSg"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient>
+<radialGradient id="gN" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#141a4d" stop-opacity=".97"/><stop offset=".62" stop-color="#141a4d" stop-opacity=".86"/><stop offset="1" stop-color="#141a4d" stop-opacity="0"/></radialGradient>
+<linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2160" stop-opacity=".95"/><stop offset="1" stop-color="#1a2160" stop-opacity="0"/></linearGradient>
+<radialGradient id="gV" cx=".48" cy=".52" r=".52"><stop offset=".58" stop-color="#1b2260" stop-opacity="0"/><stop offset="1" stop-color="#1b2260" stop-opacity=".9"/></radialGradient>
+<linearGradient id="gM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9c8f2"/></linearGradient>
+</defs>
+<rect width="300" height="300" fill="url(#gV)"/><rect width="300" height="30" fill="url(#gSky)" opacity=".5"/>
+<path d="M0 203Q34 187 76 203T150 220T226 212T300 196V300H0Z" fill="#d5dffa"/>
+<rect x="32" y="234" width="7.9" height="11.7" fill="#5b3524"/><path d="M36 191.1Q26.1 223 3 236Q9.6 246 16.2 236Q22.8 246 29.4 236Q36 246 42.6 236Q49.2 246 55.8 236Q62.4 246 69 236Q45.9 223 36 191.1Z" fill="url(#gT)"/><path d="M36 190.1Q30.1 203.3 24.1 212.7Q28.6 217.7 32 211.7Q36 219.7 39.6 211.7Q43.8 216.7 47.9 212.7Q41.9 203.3 36 190.1Z" fill="#f3f7ff" opacity=".95"/><ellipse cx="9.6" cy="239.6" rx="4.1" ry="1.7" fill="#fff" opacity=".8"/><ellipse cx="22.8" cy="239.6" rx="4.1" ry="1.7" fill="#fff" opacity=".8"/><ellipse cx="36" cy="239.6" rx="4.1" ry="1.7" fill="#fff" opacity=".8"/><ellipse cx="49.2" cy="239.6" rx="4.1" ry="1.7" fill="#fff" opacity=".8"/><ellipse cx="62.4" cy="239.6" rx="4.1" ry="1.7" fill="#fff" opacity=".8"/><path d="M36 159.5Q28 189.6 9.4 201.8Q14.7 211.3 20 201.8Q25.4 211.3 30.7 201.8Q36 211.3 41.3 201.8Q46.6 211.3 52 201.8Q57.3 211.3 62.6 201.8Q44 189.6 36 159.5Z" fill="url(#gT)"/><path d="M36 158.5Q31.2 171 26.4 179.9Q30.1 184.9 32.7 178.9Q36 186.9 38.9 178.9Q42.3 183.9 45.6 179.9Q40.8 171 36 158.5Z" fill="#f3f7ff" opacity=".95"/><ellipse cx="14.7" cy="205.3" rx="3.3" ry="1.7" fill="#fff" opacity=".8"/><ellipse cx="25.4" cy="205.3" rx="3.3" ry="1.7" fill="#fff" opacity=".8"/><ellipse cx="36" cy="205.3" rx="3.3" ry="1.7" fill="#fff" opacity=".8"/><ellipse cx="46.6" cy="205.3" rx="3.3" ry="1.7" fill="#fff" opacity=".8"/><ellipse cx="57.3" cy="205.3" rx="3.3" ry="1.7" fill="#fff" opacity=".8"/><path d="M36 128Q29.9 155.2 15.8 166Q19.8 174.8 23.9 166Q27.9 174.8 32 166Q36 174.8 40 166Q44.1 174.8 48.1 166Q52.2 174.8 56.2 166Q42.1 155.2 36 128Z" fill="url(#gT)"/><path d="M36 127Q32.4 138.4 28.7 146.4Q31.5 151.4 33.5 145.4Q36 153.4 38.2 145.4Q40.8 150.4 43.3 146.4Q39.6 138.4 36 127Z" fill="#f3f7ff" opacity=".95"/><ellipse cx="19.8" cy="169.4" rx="2.5" ry="1.7" fill="#fff" opacity=".8"/><ellipse cx="27.9" cy="169.4" rx="2.5" ry="1.7" fill="#fff" opacity=".8"/><ellipse cx="36" cy="169.4" rx="2.5" ry="1.7" fill="#fff" opacity=".8"/><ellipse cx="44.1" cy="169.4" rx="2.5" ry="1.7" fill="#fff" opacity=".8"/><ellipse cx="52.2" cy="169.4" rx="2.5" ry="1.7" fill="#fff" opacity=".8"/>
+<g transform="translate(272 240) scale(0.74) translate(-262 -240)"><rect x="256.8" y="232" width="10.3" height="15.9" fill="#5b3524"/><path d="M262 175.6Q249.1 216.7 219 234Q227.6 246.3 236.2 234Q244.8 246.3 253.4 234Q262 246.3 270.6 234Q279.2 246.3 287.8 234Q296.4 246.3 305 234Q274.9 216.7 262 175.6Z" fill="url(#gT)"/><path d="M262 174.6Q254.3 191.3 246.5 203.4Q252.4 208.4 256.7 202.4Q262 210.4 266.6 202.4Q272.2 207.4 277.5 203.4Q269.7 191.3 262 174.6Z" fill="#f3f7ff" opacity=".95"/><ellipse cx="227.6" cy="238.1" rx="5.3" ry="1.7" fill="#fff" opacity=".8"/><ellipse cx="244.8" cy="238.1" rx="5.3" ry="1.7" fill="#fff" opacity=".8"/><ellipse cx="262" cy="238.1" rx="5.3" ry="1.7" fill="#fff" opacity=".8"/><ellipse cx="279.2" cy="238.1" rx="5.3" ry="1.7" fill="#fff" opacity=".8"/><ellipse cx="296.4" cy="238.1" rx="5.3" ry="1.7" fill="#fff" opacity=".8"/><circle cx="236.2" cy="237.5" r="3.2" fill="url(#gBg)"/><circle cx="253.4" cy="237.5" r="3.2" fill="url(#gBb)"/><circle cx="270.6" cy="237.5" r="3.2" fill="url(#gBp)"/><circle cx="287.8" cy="237.5" r="3.2" fill="url(#gBr)"/><path d="M262 139.1Q251 178.1 225.2 194.5Q232.6 206.2 239.9 194.5Q247.3 206.2 254.6 194.5Q262 206.2 269.4 194.5Q276.7 206.2 284.1 194.5Q291.4 206.2 298.8 194.5Q273 178.1 262 139.1Z" fill="url(#gT)"/><path d="M262 138.1Q255.4 154 248.8 165.5Q253.8 170.5 257.5 164.5Q262 172.5 266 164.5Q270.7 169.5 275.2 165.5Q268.6 154 262 138.1Z" fill="#f3f7ff" opacity=".95"/><ellipse cx="232.6" cy="198.5" rx="4.6" ry="1.7" fill="#fff" opacity=".8"/><ellipse cx="247.3" cy="198.5" rx="4.6" ry="1.7" fill="#fff" opacity=".8"/><ellipse cx="262" cy="198.5" rx="4.6" ry="1.7" fill="#fff" opacity=".8"/><ellipse cx="276.7" cy="198.5" rx="4.6" ry="1.7" fill="#fff" opacity=".8"/><ellipse cx="291.4" cy="198.5" rx="4.6" ry="1.7" fill="#fff" opacity=".8"/><circle cx="239.9" cy="198" r="3.1" fill="url(#gBg)"/><circle cx="254.6" cy="198" r="3.1" fill="url(#gBb)"/><circle cx="269.4" cy="198" r="3.1" fill="url(#gBp)"/><circle cx="284.1" cy="198" r="3.1" fill="url(#gBr)"/><path d="M262 102.5Q252.8 138.8 231.5 153.8Q237.6 164.9 243.7 153.8Q249.8 164.9 255.9 153.8Q262 164.9 268.1 153.8Q274.2 164.9 280.3 153.8Q286.4 164.9 292.5 153.8Q271.2 138.8 262 102.5Z" fill="url(#gT)"/><path d="M262 101.5Q256.5 116.4 251 127.1Q255.2 132.1 258.3 126.1Q262 134.1 265.3 126.1Q269.3 131.1 273 127.1Q267.5 116.4 262 101.5Z" fill="#f3f7ff" opacity=".95"/><ellipse cx="237.6" cy="157.7" rx="3.8" ry="1.7" fill="#fff" opacity=".8"/><ellipse cx="249.8" cy="157.7" rx="3.8" ry="1.7" fill="#fff" opacity=".8"/><ellipse cx="262" cy="157.7" rx="3.8" ry="1.7" fill="#fff" opacity=".8"/><ellipse cx="274.2" cy="157.7" rx="3.8" ry="1.7" fill="#fff" opacity=".8"/><ellipse cx="286.4" cy="157.7" rx="3.8" ry="1.7" fill="#fff" opacity=".8"/><circle cx="243.7" cy="157.3" r="3.1" fill="url(#gBr)"/><circle cx="255.9" cy="157.3" r="3.1" fill="url(#gBg)"/><circle cx="268.1" cy="157.3" r="3.1" fill="url(#gBb)"/><circle cx="280.3" cy="157.3" r="3.1" fill="url(#gBp)"/><path d="M262 66Q254.7 98.3 237.7 111.5Q242.6 121.6 247.4 111.5Q252.3 121.6 257.1 111.5Q262 121.6 266.9 111.5Q271.7 121.6 276.6 111.5Q281.4 121.6 286.3 111.5Q269.3 98.3 262 66Z" fill="url(#gT)"/><path d="M262 65Q257.6 78.3 253.3 87.8Q256.6 92.8 259 86.8Q262 94.8 264.6 86.8Q267.8 91.8 270.7 87.8Q266.4 78.3 262 65Z" fill="#f3f7ff" opacity=".95"/><ellipse cx="242.6" cy="115.1" rx="3" ry="1.7" fill="#fff" opacity=".8"/><ellipse cx="252.3" cy="115.1" rx="3" ry="1.7" fill="#fff" opacity=".8"/><ellipse cx="262" cy="115.1" rx="3" ry="1.7" fill="#fff" opacity=".8"/><ellipse cx="271.7" cy="115.1" rx="3" ry="1.7" fill="#fff" opacity=".8"/><ellipse cx="281.4" cy="115.1" rx="3" ry="1.7" fill="#fff" opacity=".8"/><circle cx="247.4" cy="115" r="3" fill="url(#gBb)"/><circle cx="257.1" cy="115" r="3" fill="url(#gBp)"/><circle cx="266.9" cy="115" r="3" fill="url(#gBr)"/><circle cx="276.6" cy="115" r="3" fill="url(#gBg)"/><circle cx="262" cy="62" r="15" fill="url(#gSg)"/><path d="M262 52.5L264.5 58.5L271 59.1L266.1 63.3L267.6 69.7L262 66.3L256.4 69.7L257.9 63.3L253 59.1L259.5 58.5Z" fill="#ffd451" stroke="#c98a1c" stroke-width=".7" stroke-linejoin="round"/></g>
+<path d="M0 217Q40 203 88 215T170 221T236 217T300 208V300H0Z" fill="url(#gM)"/>
+</svg><canvas id="gsnow" aria-hidden="true"></canvas><svg class="glb-msg" viewBox="0 0 300 300" aria-hidden="true"><text transform="translate(105.47 240.98) rotate(7.75)">ดี</text><text transform="translate(112.33 241.84) rotate(6.55)">ใ</text><text transform="translate(118.86 242.53) rotate(5.41)">จ</text><text transform="translate(127.51 243.23) rotate(3.91)">ที่</text><text transform="translate(134.43 243.63) rotate(2.70)">ไ</text><text transform="translate(141.23 243.88) rotate(1.52)">ด้</text><text transform="translate(147.89 243.99) rotate(0.37)">เ</text><text transform="translate(154.20 243.97) rotate(-0.73)">จ</text><text transform="translate(162.54 243.76) rotate(-2.18)">อ</text><text transform="translate(171.88 243.27) rotate(-3.80)">ฟิ</text><text transform="translate(180.80 242.56) rotate(-5.35)">ว</text><text transform="translate(189.15 241.67) rotate(-6.81)">น</text><text transform="translate(196.30 240.74) rotate(-8.07)">ะ</text><text transform="translate(86.48 257.17) rotate(10.49)">M</text><text transform="translate(96.54 258.88) rotate(8.81)">e</text><text transform="translate(103.34 259.87) rotate(7.68)">r</text><text transform="translate(108.80 260.56) rotate(6.78)">r</text><text transform="translate(115.26 261.27) rotate(5.71)">y</text><text transform="translate(120.75 261.77) rotate(4.81)"> </text><text transform="translate(127.16 262.25) rotate(3.75)">C</text><text transform="translate(136.06 262.72) rotate(2.29)">h</text><text transform="translate(143.07 262.93) rotate(1.14)">r</text><text transform="translate(147.70 262.99) rotate(0.38)">i</text><text transform="translate(153.22 262.99) rotate(-0.53)">s</text><text transform="translate(159.51 262.87) rotate(-1.56)">t</text><text transform="translate(168.68 262.50) rotate(-3.07)">m</text><text transform="translate(179.21 261.78) rotate(-4.80)">a</text><text transform="translate(186.83 261.05) rotate(-6.06)">s</text><text transform="translate(192.22 260.44) rotate(-6.95)"> </text><text transform="translate(198.57 259.60) rotate(-8.00)">ค</text><text transform="translate(206.90 258.33) rotate(-9.38)">รั</text><text transform="translate(215.08 256.88) rotate(-10.75)">บ</text></svg><span class="glb-fog"></span></span>
+      <svg class="glb-fx" viewBox="0 0 340 410" aria-hidden="true"><defs>
+<radialGradient id="gG" cx=".5" cy=".5" r=".5"><stop offset=".8" stop-color="#cfe0ff" stop-opacity="0"/><stop offset=".94" stop-color="#b9d0ff" stop-opacity=".2"/><stop offset="1" stop-color="#eaf2ff" stop-opacity=".62"/></radialGradient>
+<linearGradient id="gE" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".45" stop-color="#cfdcff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient>
+<linearGradient id="gH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient>
+<linearGradient id="gR" x1="0" x2="1"><stop offset="0" stop-color="#6e0c1f"/><stop offset=".2" stop-color="#d42c43"/><stop offset=".32" stop-color="#f2667c"/><stop offset=".46" stop-color="#cf2940"/><stop offset=".8" stop-color="#9a162e"/><stop offset="1" stop-color="#560817"/></linearGradient>
+<linearGradient id="gO" x1="0" x2="1"><stop offset="0" stop-color="#8f5c10"/><stop offset=".2" stop-color="#f0bd45"/><stop offset=".33" stop-color="#fff6cc"/><stop offset=".5" stop-color="#eab53c"/><stop offset=".82" stop-color="#b47a1a"/><stop offset="1" stop-color="#6d430a"/></linearGradient>
+<linearGradient id="gP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c0"/><stop offset=".5" stop-color="#f0c458"/><stop offset="1" stop-color="#fbe39a"/></linearGradient>
+<radialGradient id="gW"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="170" cy="392" rx="160" ry="14" fill="url(#gW)"/>
+<circle cx="170" cy="164" r="150" fill="url(#gG)"/><circle cx="170" cy="164" r="149.4" fill="none" stroke="url(#gE)" stroke-width="1.6"/>
+<path d="M50 118C62 78 88 50 124 36C132 33 135 40 128 44C98 59 76 84 64 122C61 131 47 128 50 118Z" fill="url(#gH)"/><ellipse cx="55" cy="146" rx="4.2" ry="7" fill="#fff" opacity=".55" transform="rotate(10 55 146)"/>
+<path d="M298 208C290 234 276 254 258 270" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity=".34"/>
+<g transform="translate(0 306) scale(1 .72) translate(0 -306)"><path d="M77 298C77 313 263 313 263 298L264 306C268 340 280 368 292 388C292 414 48 414 48 388C60 368 72 340 76 306Z" fill="url(#gR)"/></g>
+<path d="M76 306C76 321 264 321 264 306L265 314C265 329 75 329 75 314Z" fill="#000" opacity=".18"/>
+<path d="M80 288C80 300 260 300 260 288L262 304C262 319 78 319 78 304Z" fill="url(#gO)"/><path d="M80 288C80 300 260 300 260 288" fill="none" stroke="#fff6cc" stroke-width="1.4" opacity=".8"/>
+<g transform="translate(0 -23)"><path d="M46 386C46 409 294 409 294 386L297 398C297 424 43 424 43 398Z" fill="url(#gO)"/><path d="M46 386C46 409 294 409 294 386" fill="none" stroke="#fff6cc" stroke-width="1.3" opacity=".75"/></g>
+<path d="M71 335L79.2 334.8L87.5 336.1L95.8 338.9L104 338.4L112.2 339.3L120.5 341.8L128.8 340.8L137 341.4L145.2 343.4L153.5 342.1L161.8 342.3L170 344L178.2 342.3L186.5 342.1L194.8 343.4L203 341.4L211.2 340.8L219.5 341.8L227.8 339.3L236 338.4L244.2 338.9L252.5 336.1L260.8 334.8L269 335" fill="none" stroke="#3a0711" stroke-width="1.2"/><g class="glb-b" style="--k:0"><circle cx="78" cy="338" r="7" fill="#ffd451" opacity=".28"/><circle cx="78" cy="338" r="3.1" fill="#ffe07a"/></g><g class="glb-b" style="--k:1"><circle cx="101" cy="341.9" r="7" fill="#7dff9e" opacity=".28"/><circle cx="101" cy="341.9" r="3.1" fill="#a6ffbd"/></g><g class="glb-b" style="--k:2"><circle cx="124" cy="344.8" r="7" fill="#8fd3ff" opacity=".28"/><circle cx="124" cy="344.8" r="3.1" fill="#b8e4ff"/></g><g class="glb-b" style="--k:3"><circle cx="147" cy="346.4" r="7" fill="#ff8fd0" opacity=".28"/><circle cx="147" cy="346.4" r="3.1" fill="#ffb3df"/></g><g class="glb-b" style="--k:4"><circle cx="170" cy="347" r="7" fill="#ffd451" opacity=".28"/><circle cx="170" cy="347" r="3.1" fill="#ffe07a"/></g><g class="glb-b" style="--k:5"><circle cx="193" cy="346.4" r="7" fill="#7dff9e" opacity=".28"/><circle cx="193" cy="346.4" r="3.1" fill="#a6ffbd"/></g><g class="glb-b" style="--k:6"><circle cx="216" cy="344.8" r="7" fill="#8fd3ff" opacity=".28"/><circle cx="216" cy="344.8" r="3.1" fill="#b8e4ff"/></g><g class="glb-b" style="--k:7"><circle cx="239" cy="341.9" r="7" fill="#ff8fd0" opacity=".28"/><circle cx="239" cy="341.9" r="3.1" fill="#ffb3df"/></g><g class="glb-b" style="--k:8"><circle cx="262" cy="338" r="7" fill="#ffd451" opacity=".28"/><circle cx="262" cy="338" r="3.1" fill="#ffe07a"/></g>
+<path d="M66 286C66 278 76 280 82 277C100 288 118 281 132 288C146 296 158 287 172 291C190 297 204 285 222 288C238 289 248 280 260 277C268 279 275 280 274 287C274 295 262 293 256 296C250 306 242 296 232 299C222 303 214 296 204 300C196 311 186 302 176 302C160 302 154 308 144 302C132 296 124 305 114 299C104 293 98 303 90 297C82 293 66 295 66 286Z" fill="#fff"/><path d="M66 286C66 295 82 293 90 297C98 303 104 293 114 299C124 305 132 296 144 302C154 308 160 302 176 302C186 302 196 311 204 300C214 296 222 303 232 299C242 296 250 306 256 296C262 293 274 295 274 287C268 291 258 289 250 293C240 296 226 292 214 295C202 299 192 296 176 297C160 297 150 299 140 295C126 291 116 296 106 293C94 290 78 292 66 286Z" fill="#c3d0f3"/>
+</svg>
+    </button>
+    <div class="row"><button class="close" data-close>ปิด</button></div>
+  </section>
+
+  <section class="card jb" id="c1" role="dialog" aria-modal="true" aria-label="ตู้เพลง หยอดเหรียญสุ่มเพลง" hidden>
+    <div class="juke" id="juke">
+      <svg class="jk" id="jk" viewBox="0 -20 240 358" role="img" aria-label="ตู้เพลงคริสต์มาส มี 4 เพลง หยอดเหรียญแล้วสุ่มเพลงให้ฟัง">
+        <defs>
+          <linearGradient id="jkRim" x1="0" x2="1"><stop offset="0" stop-color="#6fd08c"/><stop offset=".45" stop-color="#3fae6a"/><stop offset="1" stop-color="#1d6844"/></linearGradient>
+          <linearGradient id="jkBody" x1="0" x2="1"><stop offset="0" stop-color="#f25a6e"/><stop offset=".5" stop-color="#d42c43"/><stop offset="1" stop-color="#93182b"/></linearGradient>
+          <linearGradient id="jkGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2b58"/><stop offset="1" stop-color="#150f22"/></linearGradient>
+          <linearGradient id="jkGold" x1="0" x2="1"><stop offset="0" stop-color="#ffe28a"/><stop offset=".5" stop-color="#f2b33d"/><stop offset="1" stop-color="#c98a1e"/></linearGradient>
+          <radialGradient id="jkGlow"><stop offset="0" stop-color="#ffb3d6" stop-opacity=".95"/><stop offset=".6" stop-color="#ff5d8c" stop-opacity=".35"/><stop offset="1" stop-color="#ff5d8c" stop-opacity="0"/></radialGradient>
+          <clipPath id="jkWin"><path d="M58 178 V122 A62 62 0 0 1 182 122 V178 Z"/></clipPath>
+          <clipPath id="jkMq"><rect x="55" y="189" width="130" height="20" rx="10"/></clipPath>
+        </defs>
+        <ellipse cx="120" cy="333" rx="104" ry="5" fill="#000" opacity=".16"/>
+        <rect x="28" y="318" width="38" height="13" rx="5" fill="#5b1220"/>
+        <rect x="174" y="318" width="38" height="13" rx="5" fill="#5b1220"/>
+        <path d="M10 316 V120 A110 110 0 0 1 230 120 V316 Q230 326 220 326 H20 Q10 326 10 316 Z" fill="url(#jkRim)"/>
+        <path d="M15 300 V120 A105 105 0 0 1 70 28" fill="none" stroke="#c4f5d3" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+        <path d="M22 312 V122 A98 98 0 0 1 218 122 V312 Q218 316 214 316 H26 Q22 316 22 312 Z" fill="url(#jkBody)"/>
+        <path id="jkSnow" fill="#fff"/>
+        <g id="jkBulbs"></g>
+        <path d="M52 182 V122 A68 68 0 0 1 188 122 V182 Z" fill="url(#jkGold)"/>
+        <path d="M58 178 V122 A62 62 0 0 1 182 122 V178 Z" fill="url(#jkGlass)"/>
+        <g clip-path="url(#jkWin)">
+          <circle class="wglow" cx="112" cy="126" r="66" fill="url(#jkGlow)"/>
+          <g transform="translate(112 128)"><g class="rec">
+            <circle r="40" fill="#1b1622"/>
+            <g fill="none" stroke="#3b3447" stroke-width=".9"><circle r="36"/><circle r="31.5"/><circle r="27"/><circle r="22.5"/><circle r="18"/></g>
+            <circle r="14" fill="#ee7caa"/>
+            <circle r="11.5" fill="none" stroke="#fff" stroke-width=".6" opacity=".7"/>
+            <path id="jkLblStar" fill="#fff3d6"/>
+            <text y="8.5" font-family="Itim, cursive" font-size="4.6" text-anchor="middle" fill="#fff">Panisara</text>
+            <circle r="1.8" fill="#fbf3e4"/>
+          </g></g>
+          <ellipse cx="96" cy="106" rx="15" ry="5" transform="rotate(-38 96 106)" fill="#fff" opacity=".13"/>
+          <g transform="translate(164 90)"><g class="arm">
+            <path d="M0 0 V44 L-5 52" fill="none" stroke="#e4e0ec" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="-10" y="49" width="10" height="7" rx="2" fill="#e4e0ec" transform="rotate(25 -5 52)"/>
+            <circle r="7.5" fill="#cfc9da"/><circle r="3.2" fill="#8b8598"/>
+          </g></g>
+          <path d="M66 150 V124 Q70 84 110 66" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".12"/>
+        </g>
+        <rect x="50" y="185" width="140" height="28" rx="14" fill="url(#jkGold)"/>
+        <rect x="55" y="189" width="130" height="20" rx="10" fill="#231a33"/>
+        <g clip-path="url(#jkMq)" font-family="Itim, cursive" font-size="12">
+          <text class="mq-idle" x="120" y="203" text-anchor="middle" fill="#ffe98f">หยอดเหรียญก่อนน้า ♪</text>
+          <text class="mq-run" id="mqRun" x="0" y="203" fill="#ff9ecb">♪ Now playing · สำหรับ Panisara ♪</text>
+        </g>
+        <rect x="30" y="220" width="160" height="56" rx="8" fill="#fbf3e4" stroke="url(#jkGold)" stroke-width="3"/>
+        <g font-family="Itim, cursive" font-size="10">
+          <g class="sl"><rect x="36" y="226" width="72" height="20" rx="4"/><text class="sk" x="41" y="240">A1</text><g transform="translate(78 236)"><g class="ic"><path d="M0 5 C-6.2 0.6 -6.8 -4.2 -3.4 -5 C-1.7 -5.3 -0.5 -4.3 0 -3 C0.5 -4.3 1.7 -5.3 3.4 -5 C6.8 -4.2 6.2 0.6 0 5 Z" fill="#e23a52"/><ellipse cx="-2.6" cy="-2.6" rx="1.3" ry=".8" transform="rotate(-35 -2.6 -2.6)" fill="#fff" opacity=".75"/></g></g></g>
+          <g class="sl"><rect x="112" y="226" width="72" height="20" rx="4"/><text class="sk" x="117" y="240">A2</text><g transform="translate(154 236)"><g class="ic"><path id="slStar" fill="#f7c948" stroke="#c98a1e" stroke-width=".7" stroke-linejoin="round"/></g></g></g>
+          <g class="sl"><rect x="36" y="250" width="72" height="20" rx="4"/><text class="sk" x="41" y="264">B1</text><g transform="translate(78 260)"><g class="ic" fill="none" stroke="#4a9bd8" stroke-width="1.3" stroke-linecap="round"><path d="M0 -6V6M-5.2 -3L5.2 3M-5.2 3L5.2 -3"/><path d="M-1.5 -4.7L0 -3.4L1.5 -4.7M-1.5 4.7L0 3.4L1.5 4.7M-5.3 -0.6L-3.6 -1.4L-3.9 -3.3M5.3 0.6L3.6 1.4L3.9 3.3M-3.9 3.3L-3.6 1.4L-5.3 0.6M3.9 -3.3L3.6 -1.4L5.3 -0.6" stroke-width="1"/></g></g></g>
+          <g class="sl"><rect x="112" y="250" width="72" height="20" rx="4"/><text class="sk" x="117" y="264">B2</text><g transform="translate(154 260)"><g class="ic"><path d="M0 -6.6 L4.2 -1.4 H2.3 L5.8 3.4 H-5.8 L-2.3 -1.4 H-4.2 Z" fill="#2f8f5b" stroke-linejoin="round"/><rect x="-1.1" y="3.4" width="2.2" height="2.3" rx=".5" fill="#8a5a2b"/><circle cy="-6.6" r="1.4" fill="#ffd451"/><circle cx="-1.8" cy="1.6" r=".9" fill="#ff5d6c"/><circle cx="1.6" cy="-.6" r=".8" fill="#ffd451"/></g></g></g>
+        </g>
+        <rect x="196" y="222" width="16" height="52" rx="6" fill="url(#jkGold)"/>
+        <rect class="slothint" x="199.5" y="228" width="9" height="40" rx="4.5" fill="none" stroke="#fff3d6" stroke-width="1.6"/>
+        <rect id="slot" x="202.5" y="231" width="3" height="34" rx="1.5" fill="#3a1a12"/>
+        <rect x="34" y="282" width="172" height="28" rx="14" fill="#8e1527"/>
+        <g class="grill" id="jkGrill" fill="#5f0d1a"></g>
+        <rect x="104" y="288" width="32" height="16" rx="8" fill="url(#jkGold)"/>
+        <text x="120" y="300.5" font-size="11" text-anchor="middle" fill="#8e1527">♪</text>
+        <path class="jstar" id="jkStar" fill="url(#jkGold)" stroke="#c98a1e" stroke-width="1"/>
+        <g transform="translate(120 10)">
+          <path d="M-2 0 C-8 -8 -20 -6 -24 0 C-19 1 -16 5 -12 4 C-9 7 -5 5 -2 0 Z" fill="#2f8f5b"/>
+          <path d="M2 0 C8 -8 20 -6 24 0 C19 1 16 5 12 4 C9 7 5 5 2 0 Z" fill="#24774b"/>
+          <circle cx="-4" cy="2" r="3.2" fill="#e23a52"/><circle cx="4" cy="2" r="3.2" fill="#c8243b"/><circle cx="0" cy="-1.5" r="3.2" fill="#ff5d6c"/>
+        </g>
+      </svg>
+      <span class="nt">♪</span><span class="nt">♫</span><span class="nt">♪</span><span class="nt">♫</span>
+      <span class="arr" aria-hidden="true">◀</span>
+      <span class="tap" id="tapPlay" hidden>แตะที่ตู้เพื่อฟังเพลงน้า ♪</span>
+      <button class="coin" id="coin" aria-label="หยอดเหรียญ สุ่มเพลง"><span class="face" aria-hidden="true" style="font-size:24px">♪</span></button>
+    </div>
+    <div class="ytbox" id="ytbox"><div class="ytclip"><div class="ytscr" id="ytscr"><div id="ytp"></div><p class="ythint" id="ythint" hidden>แตะ ▶ ที่จอเพื่อเล่นเพลงน้า</p></div></div></div>
+    <div class="row"><a class="go" id="yt" href="https://www.youtube.com/watch?v=9uZF7BlUQPE" target="_blank" rel="noopener" hidden>ฟังใน YouTube</a><button class="close" data-close>ปิด</button></div>
+  </section>
+
+  <section class="card" id="c2" role="dialog" aria-modal="true" aria-labelledby="h2" hidden>
+    <h2 id="h2">ขอพรได้ 1 ข้อ<span class="from">จากน้องกอล์ฟ</span></h2>
+    <div id="ask">
+      <textarea class="wish" id="wish" maxlength="120" aria-labelledby="h2"></textarea>
+      <div class="row"><button class="go" id="mk">ออกคูปอง</button><button class="close" data-close>ปิด</button></div>
+    </div>
+    <div id="cpn" hidden>
+      <div class="ticket">
+        <p class="tk-w" id="tkw"></p>
+      </div>
+      <p class="sent" id="sent" role="status" hidden></p>
+      <div class="row"><button class="ghost" id="ed">แก้คำขอ</button><button class="close" data-close>ปิด</button></div>
+    </div>
+  </section>
+</div>
+
+<script>
+{
+  // ===== ตั้งค่า =====
+  const WORD = 'panisara';          // คำที่ใช้วาดต้นไม้
+  const GIFT_NAMES = ['ลูกแก้วหิมะ', 'ตู้เพลง', 'ขอพรได้ 1 ข้อ'];
+  // ===================
+
+  const $ = id => document.getElementById(id);
+  const cv = $('cv'), g = cv.getContext('2d'), stage = $('stage');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  const hexA = (h, a) => `rgba(${parseInt(h.slice(1, 3), 16)},${parseInt(h.slice(3, 5), 16)},${parseInt(h.slice(5, 7), 16)},${a})`;
+  function starPath(cx, cy, R, r) {
+    let d = '';
+    for (let n = 0; n < 10; n++) { const a = -Math.PI / 2 + n * Math.PI / 5, rr = n % 2 ? r : R; d += (n ? 'L' : 'M') + (cx + Math.cos(a) * rr).toFixed(2) + ' ' + (cy + Math.sin(a) * rr).toFixed(2); }
+    return d + 'Z';
+  }
+  const back = x => 1 + 2.70158 * (x - 1) ** 3 + 1.70158 * (x - 1) ** 2;
+
+  const state = {opened: [], tape: false, wish: '', coupon: false, modal: -1, music: null};
+  const GREENS = ['#0c3321', '#134a2f', '#1b633d', '#24804d', '#33a061', '#55bf7c', '#86dca2'];
+  const LIGHTC = ['#ff4d5e', '#ffd451', '#7dff9e', '#ff8fd0', '#8fd3ff', '#fff1c9'];
+  const BALLS = [['#e0243c', '#ff7a8a', '#6e0a18'], ['#f2b33d', '#fff0a8', '#8a5a0c'], ['#d9dde8', '#ffffff', '#5d6480'],
+    ['#ff6fae', '#ffc2dc', '#8e1f55'], ['#3d8bff', '#a9cfff', '#123a85'], ['#9b5cff', '#d6b8ff', '#40198c']];
+  const GSTY = [
+    {base: '#d42c43', light: '#f4607a', dark: '#86132a', rib: '#f5c542', ribL: '#fff3b0', ribD: '#b9801a', pat: 'dots', pc: '#ffffff'},
+    {base: '#fbf3e4', light: '#ffffff', dark: '#d3c6ae', rib: '#2fa067', ribL: '#8ff0b6', ribD: '#16643f', pat: 'stripes', pc: '#e23a52'},
+    {base: '#2a8a57', light: '#4cc07f', dark: '#144f31', rib: '#e8364f', ribL: '#ff9aa8', ribD: '#951428', pat: 'stars', pc: '#ffd451'}
+  ];
+
+  let W = 0, H = 0, cw = 7, chh = 10, cols = 0, rows = 0, dpr = 1, font = '';
+  let dprCap = 2, perfN = 0, perfT = 0, perfDone = false;
+  let cells = [], orns = [], lights = [], flakes = [], sparks = [], conf = [], glit = [], starSp = [];
+  let skyStars = [], bigStars = [], glints = [], bokeh = [];
+  let auroraH = 0, starLit = false;
+  let star = {x: 0, y: 0, r: 0}, moon = {x: -999, y: -999, r: 0}, base = 0, groundY = 0, TT = null;
+  const spr = {};
+  let t0 = performance.now() / 1000, flash = 0, merryShown = false, giftsShown = false;
+  const ptr = {x: 0, y: 0, on: false};
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+  // ---------- กล่องของขวัญ (SVG) ----------
+  let pending = -1;
+  const giftBtns = [0, 1, 2].map(i => {
+    const b = document.createElement('button');
+    b.className = 'gift';
+    b.style.setProperty('--n', i);
+    b.setAttribute('aria-label', `เปิดของขวัญ: ${GIFT_NAMES[i]}`);
+    b.addEventListener('click', () => {
+      autoMusic();
+      if (i === 1 && needYT()) loadYT();
+      if (pending >= 0) return;
+      if (state.opened.includes(i) || reduce) { openCard(i, b); return; }
+      markOpened(i); popGift(i);
+      pending = i;
+      setTimeout(() => { pending = -1; openCard(i, b); }, 700);
+    });
+    stage.appendChild(b);
+    return b;
+  });
+  function markOpened(i) {
+    if (!state.opened.includes(i)) { state.opened.push(i); store.set('pn-opened', state.opened); }
+    syncGifts();
+  }
+  function syncGifts() { giftBtns.forEach((b, n) => b.classList.toggle('opened', state.opened.includes(n))); }
+
+  function giftDims(bw, bh) {
+    const lidH = Math.max(9, bw * .17), oh = Math.max(3, bw * .05), bowH = bw * .3, pad = 6;
+    return {bw, bh, lidH, oh, bowH, pad, VW: bw + oh * 2 + pad * 2, VH: bowH + lidH + bh + 8};
+  }
+  const spark = (x, y, r) => `M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}Z`;
+  function giftSVG(n, d) {
+    const c = GSTY[n], id = s => `g${n}${s}`, f = v => +v.toFixed(1);
+    const {bw, bh, lidH, oh, bowH, pad, VW, VH} = d;
+    const x0 = pad + oh, yl = bowH, yb = bowH + lidH, cx = VW / 2, rw = Math.max(8, bw * .15), s = bw / 90;
+    const pt = c.pat === 'stripes' ? 14 : 16;
+    const pat = c.pat === 'dots' ? `<circle cx="4" cy="4" r="2.4" fill="${c.pc}"/><circle cx="12" cy="12" r="2.4" fill="${c.pc}"/>`
+      : c.pat === 'stripes' ? `<rect width="7" height="14" fill="${c.pc}"/>`
+      : `<path d="${starPath(8, 8, 3.8, 1.6)}" fill="${c.pc}"/><circle r="1.1" fill="${c.pc}"/><circle cx="16" r="1.1" fill="${c.pc}"/><circle cy="16" r="1.1" fill="${c.pc}"/><circle cx="16" cy="16" r="1.1" fill="${c.pc}"/>`;
+    const rib = `<stop offset="0" stop-color="${c.ribD}"/><stop offset=".3" stop-color="${c.ribL}"/><stop offset=".55" stop-color="${c.rib}"/><stop offset="1" stop-color="${c.ribD}"/>`;
+    const lidX = x0 - oh, lidW = bw + oh * 2;
+    return `<svg class="gs" viewBox="0 0 ${f(VW)} ${f(VH)}" aria-hidden="true" style="--sw:${f(bw * 1.7)}px;--lx:${f(-bw * .05)}px;--ly:${f(-(lidH + bowH) * .8)}px">
+<defs>
+<linearGradient id="${id('b')}" x1="0" x2="1"><stop offset="0" stop-color="${c.light}"/><stop offset=".5" stop-color="${c.base}"/><stop offset="1" stop-color="${c.dark}"/></linearGradient>
+<linearGradient id="${id('r')}" x1="0" x2="1">${rib}</linearGradient>
+<linearGradient id="${id('h')}" x1="0" y1="0" x2="0" y2="1">${rib}</linearGradient>
+<linearGradient id="${id('w')}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.ribL}"/><stop offset=".5" stop-color="${c.rib}"/><stop offset="1" stop-color="${c.ribD}"/></linearGradient>
+<linearGradient id="${id('m')}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff6cf" stop-opacity=".95"/><stop offset=".45" stop-color="#ffe08a" stop-opacity=".35"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></linearGradient>
+<linearGradient id="${id('s')}" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<pattern id="${id('p')}" width="${pt}" height="${pt}" patternUnits="userSpaceOnUse"${c.pat === 'stripes' ? ' patternTransform="rotate(40)"' : ''}>${pat}</pattern>
+<clipPath id="${id('c')}"><rect x="${f(x0)}" y="${f(yb)}" width="${f(bw)}" height="${f(bh)}" rx="3"/></clipPath>
+</defs>
+<ellipse cx="${f(cx)}" cy="${f(VH - 5)}" rx="${f(bw * .6)}" ry="4.5" fill="#05071c" opacity=".45"/>
+<path class="beam" d="M${f(x0 + 3)} ${f(yb + 1)}L${f(x0 - bw * .25)} ${f(yb - bh * 2)}L${f(x0 + bw * 1.25)} ${f(yb - bh * 2)}L${f(x0 + bw - 3)} ${f(yb + 1)}Z" fill="url(#${id('m')})"/>
+<rect x="${f(x0)}" y="${f(yb)}" width="${f(bw)}" height="${f(bh)}" rx="3" fill="url(#${id('b')})"/>
+<rect x="${f(x0)}" y="${f(yb)}" width="${f(bw)}" height="${f(bh)}" rx="3" fill="url(#${id('p')})" opacity=".85"/>
+<g clip-path="url(#${id('c')})">
+<rect x="${f(x0 + bw * .76)}" y="${f(yb)}" width="${f(bw * .24)}" height="${f(bh)}" fill="#000" opacity=".12"/>
+<rect x="${f(x0)}" y="${f(yb + bh * .46)}" width="${f(bw)}" height="${f(rw * .8)}" fill="url(#${id('h')})"/>
+<rect x="${f(cx - rw / 2)}" y="${f(yb)}" width="${f(rw)}" height="${f(bh)}" fill="url(#${id('r')})"/>
+<rect x="${f(x0)}" y="${f(yb)}" width="${f(bw)}" height="3.5" fill="#000" opacity=".22"/>
+<path class="shine" d="M${f(x0 - bw * .55)} ${f(yb + bh)}L${f(x0 - bw * .32)} ${f(yb)}L${f(x0 - bw * .12)} ${f(yb)}L${f(x0 - bw * .35)} ${f(yb + bh)}Z" fill="url(#${id('s')})"/>
+</g>
+<g class="lid" style="transform-origin:${f(lidX)}px ${f(yl + lidH)}px">
+<rect x="${f(lidX)}" y="${f(yl)}" width="${f(lidW)}" height="${f(lidH)}" rx="3" fill="url(#${id('b')})"/>
+<rect x="${f(lidX)}" y="${f(yl)}" width="${f(lidW)}" height="${f(lidH)}" rx="3" fill="url(#${id('p')})" opacity=".85"/>
+<rect x="${f(cx - rw / 2)}" y="${f(yl)}" width="${f(rw)}" height="${f(lidH)}" fill="url(#${id('r')})"/>
+<rect x="${f(lidX)}" y="${f(yl)}" width="${f(lidW)}" height="2.2" rx="1.1" fill="#fff" opacity=".4"/>
+<rect x="${f(lidX)}" y="${f(yl + lidH - 2.6)}" width="${f(lidW)}" height="2.6" fill="#000" opacity=".2"/>
+<g transform="translate(${f(cx)} ${f(yl + 1)}) scale(${f(s * 100) / 100})" stroke="${c.ribD}" stroke-width=".8">
+<path d="M-2 1L-15 21L-10.5 19L-8.5 25L3 3Z" fill="url(#${id('w')})"/><path d="M2 1L15 21L10.5 19L8.5 25L-3 3Z" fill="url(#${id('w')})"/>
+<path d="M0 0C-5 -15 -29 -23 -33 -9C-36 1 -18 4 0 0Z" fill="url(#${id('w')})"/><path d="M0 0C5 -15 29 -23 33 -9C36 1 18 4 0 0Z" fill="url(#${id('w')})"/>
+<path d="M-5 -2.5C-10 -12 -24 -16 -27 -9C-28 -4 -17 -1.5 -5 -2.5Z" fill="${c.ribD}" opacity=".45" stroke="none"/><path d="M5 -2.5C10 -12 24 -16 27 -9C28 -4 17 -1.5 5 -2.5Z" fill="${c.ribD}" opacity=".45" stroke="none"/>
+<path d="M-9 -10C-15 -16 -25 -17 -29 -11M9 -10C15 -16 25 -17 29 -11" fill="none" stroke="${c.ribL}" stroke-width="1.5" stroke-linecap="round" opacity=".85"/>
+<rect x="-6.5" y="-6.5" width="13" height="12" rx="4.5" fill="url(#${id('w')})"/>
+</g>
+</g>
+<g class="spk" fill="#fff"><path d="${spark(f(x0 - 3), f(yb + bh * .25), 6)}"/><path d="${spark(f(x0 + bw + 4), f(yl + 3), 5)}"/><path d="${spark(f(cx + bw * .3), f(yb + bh * .72), 4)}"/></g>
+</svg>`;
+  }
+
+  // ---------- วางผัง ----------
+  function mk(w, h, sc = dpr) {
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.ceil(w * sc)); c.height = Math.max(1, Math.ceil(h * sc));
+    const x = c.getContext('2d'); x.scale(sc, sc);
+    return {c, x};
+  }
+
+  function layout() {
+    const r = stage.getBoundingClientRect();
+    W = r.width; H = r.height;
+    if (!W || !H) return;
+    dpr = Math.min(dprCap, window.devicePixelRatio || 1);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const unit = Math.max(5.5, Math.min(W, H * 0.7) / 54);
+    cols = Math.max(37, Math.min(201, Math.round(W / unit)));
+    if (cols % 2 === 0) cols += 1;
+    cw = W / cols; chh = cw * 1.42; rows = Math.floor(H / chh);
+    font = `700 ${Math.max(8, Math.round(chh * 0.92))}px ui-monospace, Menlo, Consolas, "Courier New", monospace`;
+    g.font = font; g.textBaseline = 'top';
+    build();
+    paintBg(); paintAurora(); paintRays(); makeSprites();
+
+    const area = W * H, top = groundY - 64;
+    skyStars = Array.from({length: Math.round(area / 2400)}, () => ({x: Math.random() * W, y: Math.random() * top, r: Math.random() < .85 ? 1.2 : 2, a: .4 + Math.random() * .6, sp: .8 + Math.random() * 2.5, ph: Math.random() * 6.28}));
+    bigStars = Array.from({length: 7}, () => ({x: Math.random() * W, y: Math.random() * top * .8, s: 10 + Math.random() * 10, sp: .5 + Math.random() * 1.2, ph: Math.random() * 6.28}));
+    glints = Array.from({length: Math.round(W / 9)}, () => ({x: Math.random() * W, y: groundY + 6 + Math.random() * (H - groundY - 8), sp: .6 + Math.random() * 1.4, ph: Math.random() * 6.28, s: 6 + Math.random() * 6}));
+    bokeh = Array.from({length: 11}, (_, i) => ({x: Math.random() * W, y: Math.random() * H, r: 8 + Math.random() * 20, a: .04 + Math.random() * .06, ci: i % 3, v: 4 + Math.random() * 8, ph: Math.random() * 6.28, front: i < 3}));
+    const n = Math.round(Math.min(150, Math.max(50, area / 2000)));
+    flakes = Array.from({length: n}, (_, i) => {
+      const L = i % 5 === 0 ? 2 : i % 2 ? 0 : 1;
+      return {L, x: Math.random() * W, y: Math.random() * H, v: [12, 22, 42][L] + Math.random() * [8, 16, 22][L], dr: 6 + Math.random() * 14, ph: Math.random() * 6.28,
+        s: L === 0 ? 1.2 + Math.random() * .9 : 6 + Math.random() * 6, ch: Math.random() < .6 ? '*' : '.'};
+    });
+  }
+
+  // ดาวห้าแฉกบนยอด: เช็กทีละช่องว่าอยู่ในรูปดาวกี่ส่วน (สุ่มจุด 3x3 ต่อช่อง)
+  function starCells(sx, sy, R) {
+    const V = [];
+    for (let n = 0; n < 10; n++) { const a = -Math.PI / 2 + n * Math.PI / 5, rr = n % 2 ? R * 0.5 : R; V.push([sx + Math.cos(a) * rr, sy + Math.sin(a) * rr]); }
+    const inside = (x, y) => {
+      let c = false;
+      for (let a = 0, b = 9; a < 10; b = a++) {
+        const [xi, yi] = V[a], [xj, yj] = V[b];
+        if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c;
+      }
+      return c;
+    };
+    const out = new Map();
+    const j0 = Math.max(0, Math.floor((sy - R) / chh)), j1 = Math.ceil((sy + R) / chh);
+    const i0 = Math.floor((sx - R) / cw), i1 = Math.ceil((sx + R) / cw);
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+      let n = 0;
+      for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) if (inside((i + (a + 0.5) / 3) * cw, (j + (b + 0.5) / 3) * chh)) n++;
+      if (n < 4) continue;
+      const dist = Math.hypot((i + 0.5) * cw - sx, (j + 0.5) * chh - sy) / R;
+      const col = n < 8 ? '#f2b33d' : dist < 0.28 ? '#fffbea' : dist < 0.5 ? '#ffe98f' : '#ffd451';
+      out.set(j * cols + i, {col, dist});
+    }
+    return out;
+  }
+
+  function build() {
+    seed = 7; cells = []; orns = []; lights = [];
+    const cx = W / 2;
+    const merryH = Math.min(64, H * 0.1);
+    base = H - merryH - 2;
+    const giftH = Math.min(H * 0.16, W * 0.27);
+    groundY = base - giftH * 0.62;
+    const sR = 9 * cw, sy = chh * 1.1 + sR;
+    star = {x: cx, y: sy, r: sR};
+    const treeTop = sy + sR * 0.3, treeBot = base - giftH * 0.5, treeH = treeBot - treeTop;
+    const maxHW = Math.min(W * 0.46, treeH * 0.45);
+    TT = {cx, treeTop, treeBot, treeH, maxHW};
+
+    // ต้นไม้ 4 ชั้น: ขอบล่างแต่ละชั้นโค้งแบบฐานกรวย + เป็นลอนกิ่งห้อย
+    const TIERS = [[0, .28, .4], [.15, .51, .62], [.36, .75, .83], [.58, 1, 1]].map(([a, b, wf], ti) => {
+      const hw = maxHW * wf;
+      return {ti, ty: treeTop + a * treeH, by: treeTop + b * treeH, hw, e: hw * .15, amp: chh * (1.1 + ti * .3), per: hw * 2 / (5 + ti * 2)};
+    });
+    const bump = (T, x) => .5 + .5 * Math.cos(2 * Math.PI * (x - cx) / T.per);
+    const bottomOf = (T, x) => { const u = (x - cx) / T.hw; if (Math.abs(u) >= 1) return T.by; return T.by + T.e * Math.sqrt(1 - u * u) + T.amp * bump(T, x) ** 1.6; };
+    const hwAt = (T, y) => T.hw * Math.min(1, Math.max(0, (y - T.ty) / (T.by - T.ty))) ** .88 * (1 + .05 * Math.sin(y * .75 + T.ti * 2));
+    const tierOf = (x, y) => {
+      for (const T of TIERS) {
+        if (y < T.ty || Math.abs(x - cx) > hwAt(T, y)) continue;
+        if (y <= T.by || y <= bottomOf(T, x)) return T;
+      }
+      return null;
+    };
+    const swag = (T, q, sl) => x => {
+      const hq = T.hw * q ** .88, u = (x - cx) / hq;
+      if (Math.abs(u) > 1) return null;
+      return T.ty + q * (T.by - T.ty) + T.e * q * 1.5 * Math.sqrt(1 - u * u) + sl * u * chh;
+    };
+    for (const T of TIERS) { T.tin = swag(T, .83, .9); T.lit = swag(T, .6, -.8); T.lq = .6; }
+
+    const smap = starCells(cx, sy, sR);
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const x = (i + 0.5) * cw, y = (j + 0.5) * chh, px = i * cw, py = j * chh, key = j * cols + i;
+      const sc = smap.get(key);
+      if (sc) { cells.push({i, j, x: px, y: py, col: sc.col, ph: rnd() * 6.28, d: 2 + sc.dist * 0.6, k: 2, dist: sc.dist}); continue; }
+      const T = tierOf(x, y);
+      if (!T) {
+        if (Math.abs(x - cx) < maxHW * .08 && y > treeBot - chh && y < groundY + chh * 2)
+          cells.push({i, j, x: px, y: py, col: rnd() < .5 ? '#8a5a3c' : '#6b4430', ph: rnd() * 6.28, d: 0, k: 1});
+        continue;
+      }
+      const fy = (y - treeTop) / treeH, d = (1 - fy) * 1.8 + rnd() * 0.4;
+      const yb = bottomOf(T, x);
+      if (y > T.by - chh && yb - y < chh * .95 && bump(T, x) > .38 && rnd() < .9) {
+        cells.push({i, j, x: px, y: py, col: rnd() < .6 ? '#ffffff' : '#d8e6ff', ph: rnd() * 6.28, d, k: 5});
+        continue;
+      }
+      const tv = T.tin(x);
+      if (tv !== null && Math.abs(y - tv) < chh * .62) {
+        cells.push({i, j, x: px, y: py, col: ['#ffd451', '#f2b33d', '#ffe98f'][Math.floor(rnd() * 3)], ph: rnd() * 6.28, d, k: 4});
+        continue;
+      }
+      const f = (y - T.ty) / (T.by - T.ty), hwy = Math.max(cw, hwAt(T, Math.min(y, T.by))), u = Math.max(-1, Math.min(1, (x - cx) / hwy));
+      let sh = .7 - .32 * u + .14 * Math.min(1, f) + (rnd() - .5) * .24;
+      if (Math.abs(u) > .88) sh += .1;
+      const U = TIERS[T.ti - 1];
+      if (U && Math.abs(x - cx) < U.hw) { const yu = bottomOf(U, x); if (y > yu && y - yu < chh * 2.4) sh -= .34 * (1 - (y - yu) / (chh * 2.4)); }
+      cells.push({i, j, x: px, y: py, col: GREENS[Math.max(0, Math.min(6, Math.round(sh * 6)))], ph: rnd() * 6.28, d, k: 0});
+    }
+
+    // ไฟประดับ: สายไฟวนรอบต้น + ไฟเล็กตามปลายกิ่ง
+    for (const T of TIERS) {
+      const hq = T.hw * T.lq ** .88;
+      for (let x = cx - hq * .94; x <= cx + hq * .94; x += cw * 2.2) {
+        const y = T.lit(x);
+        if (y === null || tierOf(x, y) !== T) continue;
+        lights.push({x, y, col: LIGHTC[lights.length % 5], ph: rnd() * 6.28, sp: 1.5 + rnd() * 2.5, idx: lights.length, big: true});
+      }
+      const nb = 5 + T.ti * 2;
+      for (let k = 0; k < nb; k++) {
+        const x = cx - T.hw + T.per * (k + .5);
+        if (Math.abs(x - cx) > T.hw * .95) continue;
+        const y = bottomOf(T, x) - chh * 1.5;
+        if (tierOf(x, y) !== T) continue;
+        lights.push({x, y, col: k % 2 ? '#fff1c9' : '#ffd451', ph: rnd() * 6.28, sp: 2 + rnd() * 3, idx: lights.length, big: false});
+      }
+    }
+
+    // ลูกบอล ไม้เท้าลูกกวาด ดาวเล็ก
+    const want = Math.round(Math.min(32, Math.max(16, treeH * maxHW / 2200)));
+    let tries = 0;
+    while (orns.length < want && tries++ < 3000) {
+      const yc = treeTop + treeH * (.14 + rnd() * .84), xc = cx + (rnd() * 2 - 1) * maxHW;
+      const T = tierOf(xc, yc); if (!T) continue;
+      const fy = (yc - treeTop) / treeH, R = cw * (1.05 + fy * .7 + rnd() * .35);
+      if (!tierOf(xc - R * 1.3, yc) || !tierOf(xc + R * 1.3, yc) || tierOf(xc, yc - R * 1.2) !== T || !tierOf(xc, yc + R * 1.4)) continue;
+      if (orns.some(o => Math.hypot(o.xc - xc, o.yc - yc) < (o.R + R) * 1.15 + cw * .8)) continue;
+      if (lights.some(l => l.big && Math.hypot(l.x - xc, l.y - yc) < R + cw * .5)) continue;
+      const tv = T.tin(xc); if (tv !== null && Math.abs(yc - tv) < R * .8 + chh * .5) continue;
+      const r2 = rnd(), type = r2 < .08 ? 'cane' : r2 < .2 ? 'star' : 'ball';
+      orns.push({xc, yc, R, type, ci: Math.floor(rnd() * BALLS.length), band: rnd() < .35, ph: rnd() * 6.28, kick: 0, d: 2.8 + fy * .7 + rnd() * .25});
+    }
+
+    // วางกล่องของขวัญ
+    const GB = [[.9, .58], [1.02, .8], [.84, .5]];
+    let dims = GB.map(([a, b]) => giftDims(a * giftH, b * giftH));
+    const gap = giftH * .04;
+    let tot = dims.reduce((s, d) => s + d.VW, 0) + gap * 2;
+    if (tot > W * .97) { const k = W * .97 / tot; dims = GB.map(([a, b]) => giftDims(a * giftH * k, b * giftH * k)); tot = dims.reduce((s, d) => s + d.VW, 0) + gap * 2; }
+    let gx = cx - tot / 2;
+    giftBtns.forEach((b, n) => {
+      const d = dims[n], drop = n === 1 ? 0 : 3;
+      b.innerHTML = giftSVG(n, d);
+      Object.assign(b.style, {left: `${gx}px`, top: `${base + drop - d.VH + 6}px`, width: `${d.VW}px`, height: `${d.VH}px`});
+      gx += d.VW + gap;
+    });
+  }
+
+  // ---------- ฉากหลัง (วาดครั้งเดียวต่อขนาดจอ) ----------
+  function paintBg() {
+    const bc = $('bg');
+    bc.width = Math.round(W * dpr); bc.height = Math.round(H * dpr);
+    const x = bc.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    paintSky(x); paintGround(x);
+  }
+  function paintSky(x) {
+    const X = x, N = mk(W, H, .22), n = N.x;
+    const gr = x.createLinearGradient(0, 0, 0, groundY);
+    for (const [o, c] of [[0, '#05071c'], [.2, '#0a1140'], [.42, '#191d63'], [.62, '#37297f'], [.8, '#5f378f'], [1, '#93508f']]) gr.addColorStop(o, c);
+    x.fillStyle = gr; x.fillRect(0, 0, W, H);
+    const gau = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
+    const puff = (px, py, r, rgb, a, sx = 1, rot = 0, x = X) => {
+      x.save(); x.translate(px, py); x.rotate(rot); x.scale(sx, 1);
+      const rg = x.createRadialGradient(0, 0, 0, 0, 0, r); rg.addColorStop(0, `rgba(${rgb},${a})`); rg.addColorStop(.5, `rgba(${rgb},${a * .4})`); rg.addColorStop(1, `rgba(${rgb},0)`);
+      x.fillStyle = rg; x.fillRect(-r, -r, r * 2, r * 2); x.restore();
+    };
+    // ทางช้างเผือก พาดเฉียงจากซ้ายล่างขึ้นขวาบน
+    const ax = -W * .15, ay = H * .66, bx = W * 1.15, by = H * .02, ang = Math.atan2(by - ay, bx - ax), bw = Math.min(W, H) * .2;
+    const along = (u, off) => [ax + (bx - ax) * u - Math.sin(ang) * off, ay + (by - ay) * u + Math.cos(ang) * off];
+    const nb = Math.round(34 * Math.max(1, W / H));
+    n.globalCompositeOperation = 'lighter';
+    const NEB = ['110,85,225', '60,110,230', '215,90,185', '85,70,215'];
+    for (let i = 0; i < nb * 2; i++) { const [px, py] = along((i + Math.random()) / (nb * 2), gau() * bw * 1.1); puff(px, py, bw * (.5 + Math.random() * .7), NEB[(Math.random() * 4) | 0], .03 + Math.random() * .1, 1.3, ang, n); }
+    for (let i = 0; i < nb * 2; i++) { const [px, py] = along((i + Math.random()) / (nb * 2), gau() * bw * .42); puff(px, py, bw * (.12 + Math.random() * .3), i % 3 ? '255,195,225' : '185,210,255', .02 + Math.random() ** 2 * .22, 1.5, ang + gau() * .4, n); }
+    n.globalCompositeOperation = 'source-over';
+    for (let i = 0; i < nb * 1.6; i++) { const [px, py] = along((i + Math.random()) / (nb * 1.6), bw * .12 + gau() * bw * .34); puff(px, py, bw * (.08 + Math.random() * .16), '14,13,54', .16 + Math.random() * .3, 2.2, ang + gau() * .5, n); }
+    x.imageSmoothingQuality = 'high'; x.globalAlpha = .82; x.drawImage(N.c, 0, 0, N.c.width / .22, N.c.height / .22); x.globalAlpha = 1;
+    // ดาวเล็กเต็มฟ้า หนาแน่นตรงทางช้างเผือก
+    const TINT = ['#ffffff', '#ffffff', '#d5e4ff', '#ffe9c9', '#ffd6ec'];
+    const dot = (px, py, s, a) => { x.globalAlpha = a; x.fillStyle = TINT[(Math.random() * 5) | 0]; x.beginPath(); x.arc(px, py, s, 0, 7); x.fill(); };
+    for (let i = 0; i < W * groundY / 900; i++) dot(Math.random() * W, Math.random() * groundY, .35 + Math.random() * .5, .2 + Math.random() * .5);
+    for (let i = 0; i < W * groundY / 330; i++) { const [px, py] = along(Math.random(), gau() * bw * .95); if (py < groundY) dot(px, py, .25 + Math.random() * .45, .2 + Math.random() * .6); }
+    x.globalAlpha = 1;
+    for (let i = 0; i < 14 + W * H / 26000; i++) {
+      const px = Math.random() * W, py = Math.random() * groundY * .85, r = 2.4 + Math.random() * 3;
+      puff(px, py, r, ['190,215,255', '255,225,190', '255,205,235'][i % 3], .8); dot(px, py, .6 + Math.random() * .4, 1); x.globalAlpha = 1;
+    }
+    // เมฆบางสีชมพูใกล้ขอบฟ้า
+    for (let i = 0; i < 9; i++) puff(W * ((i + Math.random()) / 9), groundY * (.74 + Math.random() * .2), H * (.02 + Math.random() * .022), i % 2 ? '255,160,200' : '190,140,235', .16, 5 + Math.random() * 4);
+    // พระจันทร์เต็มดวง
+    const mr = Math.max(18, Math.min(62, Math.min(W, H) * .092)), mx = Math.max(mr * 1.62, W * .15), my = mr * 1.75;
+    moon = {x: mx, y: my, r: mr};
+    x.globalCompositeOperation = 'lighter';
+    puff(mx, my, mr * 8, '95,110,255', .2); puff(mx, my, mr * 4.6, '255,150,130', .16); puff(mx, my, mr * 2.7, '255,186,105', .36); puff(mx, my, mr * 1.6, '255,226,170', .75);
+    // วงแสงทรงกลดจางๆ
+    const ho = x.createRadialGradient(mx, my, mr * 1.5, mx, my, mr * 3.4);
+    for (const [o, c] of [[0, '255,170,120,0'], [.25, '255,180,130,.035'], [.42, '255,225,165,.075'], [.56, '190,225,255,.06'], [.75, '150,150,255,.025'], [1, '150,150,255,0']]) ho.addColorStop(o, `rgba(${c})`);
+    x.fillStyle = ho; x.fillRect(mx - mr * 3.5, my - mr * 3.5, mr * 7, mr * 7);
+    x.globalCompositeOperation = 'source-over';
+    const mc = moonTexture(Math.ceil(mr * 2 * dpr)), mw = mc.width / dpr;
+    x.drawImage(mc, mx - mw / 2, my - mw / 2, mw, mw);
+    // แสงล้นขอบ ให้ดูเรืองออกมา
+    x.globalCompositeOperation = 'lighter';
+    puff(mx, my, mr * 1.5, '255,214,150', .2);
+    x.globalCompositeOperation = 'source-over';
+    // แสงอุ่นหลังต้นไม้
+    const ty = TT.treeTop + TT.treeH * .55, tg = x.createRadialGradient(W / 2, ty, 0, W / 2, ty, TT.treeH * .8);
+    tg.addColorStop(0, 'rgba(255,200,120,.18)'); tg.addColorStop(.5, 'rgba(255,140,130,.06)'); tg.addColorStop(1, 'rgba(255,140,130,0)');
+    x.fillStyle = tg; x.fillRect(0, 0, W, H);
+  }
+
+  // ผิวพระจันทร์: ทะเลสีหม่นตามตำแหน่งจริง หลุมอุกกาบาตที่มีเส้นรัศมี และผิวขรุขระละเอียด
+  let moonTex = null;
+  function moonTexture(size) {
+    if (moonTex && moonTex.width === size) return moonTex;
+    const c = document.createElement('canvas'); c.width = c.height = size;
+    const x = c.getContext('2d'), im = x.createImageData(size, size), D = im.data, R = size / 2 - 1;
+    const hash = (a, b) => { const n = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return n - Math.floor(n); };
+    const noise2 = (a, b) => { const ia = Math.floor(a), ib = Math.floor(b), fa = a - ia, fb = b - ib, u = fa * fa * (3 - 2 * fa), v = fb * fb * (3 - 2 * fb); return (hash(ia, ib) * (1 - u) + hash(ia + 1, ib) * u) * (1 - v) + (hash(ia, ib + 1) * (1 - u) + hash(ia + 1, ib + 1) * u) * v; };
+    const fbm = (a, b, n) => { let t = 0, w = .5, k = 0; for (let i = 0; i < n; i++) { t += noise2(a, b) * w; k += w; w *= .5; a = a * 2.03 + 7.1; b = b * 2.03 + 3.7; } return t / k; };
+    const step = (e0, e1, v) => { const k = Math.max(0, Math.min(1, (v - e0) / (e1 - e0))); return k * k * (3 - 2 * k); };
+    // ทะเลเล็กๆ รอบนอกให้ดูเป็นพระจันทร์จริง [x, y, รัศมี x, รัศมี y, ความเข้ม] ส่วนทะเลใหญ่ตรงกลางรวมกันเป็นรูปหัวใจ
+    const SEAS = [[.8, -.24, .08, .12, .6], [-.02, -.84, .34, .05, .4], [-.8, .06, .08, .17, .42], [.6, .58, .1, .07, .36], [-.56, .62, .1, .08, .4], [.3, .74, .12, .05, .3], [-.62, -.52, .1, .08, .4], [.52, -.62, .09, .07, .36], [-.74, .34, .07, .08, .36], [.78, .2, .06, .1, .4]];
+    const HS = .5, HT = -.17;
+    const RAYS = [[-.14, .67, .055, .62], [-.72, -.3, .035, .2], [.66, .2, .025, .14], [.4, -.72, .03, .15]];
+    const PITS = Array.from({length: 46}, (_, i) => { const a = hash(i, 3) * 6.283, d = Math.sqrt(hash(i, 9)) * .9; return [Math.cos(a) * d, Math.sin(a) * d, .012 + hash(i, 5) ** 2.4 * .05]; });
+    for (let py = 0; py < size; py++) for (let px = 0; px < size; px++) {
+      const u = (px + .5 - size / 2) / R, v = (py + .5 - size / 2) / R, r = Math.hypot(u, v);
+      if (r > 1 + 1 / R) continue;
+      const z = Math.sqrt(Math.max(0, 1 - r * r)), q = 1 / (.55 + .45 * z), a = u * q, b = v * q;
+      const wa = u + (fbm(a * 4 + 11, b * 4, 3) - .5) * .24, wb = v + (fbm(a * 4, b * 4 + 23, 3) - .5) * .24;
+      let sea = 0;
+      for (const [sx, sy, rx, ry, k] of SEAS) { const d = Math.hypot((wa - sx) / rx, (wb - sy) / ry); if (d < 1.35) sea = Math.max(sea, k * (1 - step(.62, 1.3, d))); }
+      const ha = u + (fbm(a * 5 + 31, b * 5, 3) - .5) * .1, hb = v - .03 + (fbm(a * 5, b * 5 + 47, 3) - .5) * .1;
+      const hx = (ha * Math.cos(HT) + hb * Math.sin(HT)) / HS, hy = (ha * Math.sin(HT) - hb * Math.cos(HT)) / HS;
+      const heart = 1 - step(-.28, .19, hx * hx + hy * hy - 1 - Math.cbrt(hx * hx) * hy);
+      sea = Math.max(sea, heart * 1.03 * (.42 + 1.12 * fbm(a * 4.6 + 70, b * 4.6 + 12, 4)));
+      const rough = fbm(a * 9 + 5, b * 9 + 2, 4) - .5, fine = fbm(a * 26, b * 26 + 9, 2) - .5;
+      let L = 1.01 + rough * .22 + fine * .08 - sea * (.27 + (fbm(a * 6 + 40, b * 6, 3) - .5) * .22);
+      for (const [cx, cy, cr, len] of RAYS) {
+        const dx = u - cx, dy = v - cy, d = Math.hypot(dx, dy); if (d > len) continue;
+        const an = Math.atan2(dy, dx), st = Math.max(0, noise2(an * 4.2 + cx * 50 + 60, 4) - .42) * 1.9;
+        L += (1 - d / len) ** 1.6 * (.05 + st * .24); if (d < cr) L += .1 * (1 - d / cr) - (d < cr * .55 ? .1 : 0);
+      }
+      for (const [cx, cy, cr] of PITS) { const dx = u - cx, dy = v - cy, d = Math.hypot(dx, dy) / cr; if (d < 1.25) L += d < .85 ? (-.09 + .1 * (dx + dy) / cr) : .06 * (1 - Math.abs(d - 1) / .25); }
+      const lit = .86 + .14 * Math.max(0, (-u * .4 - v * .5) + z * .77), limb = 1 - .2 * (1 - z) ** 2.2;
+      L = Math.max(0, L * lit * limb);
+      // เงาอมม่วงกุหลาบ แสงขาวนวล ขอบล่างอุ่นนิดๆ
+      const sh = Math.max(0, Math.min(1, (1 - L) * 2.2)), wm = Math.max(0, (u * .35 + v * .65 + .45)) * .5, o = (py * size + px) * 4;
+      D[o] = L * (266 - sh * 14); D[o + 1] = L * (254 - sh * 34 - wm * 16); D[o + 2] = L * (228 - sh * 10 - wm * 52);
+      D[o + 3] = 255 * Math.max(0, Math.min(1, (1 - r) * R + .5));
+    }
+    x.putImageData(im, 0, 0); return moonTex = c;
+  }
+
+  function paintAurora() {
+    auroraH = H * .55;
+    const AW = W + 40, c = $('aur'), c2 = $('aur2');
+    $('aurw').style.height = `${auroraH}px`;
+    c.width = c2.width = Math.ceil(AW * .25); c.height = c2.height = Math.ceil(auroraH * .25);
+    const x = c.getContext('2d'); x.setTransform(.25, 0, 0, .25, 0, 0);
+    x.globalCompositeOperation = 'lighter';
+    for (const [lo, mid, hi, a, y0, hf, ph] of [['80,255,185', '70,205,255', '150,95,255', .27, .62, .5, .4], ['120,255,215', '150,140,255', '255,110,210', .19, .84, .52, 3.4]]) {
+      for (let px = 0; px < AW; px += 4) {
+        const q = px / Math.max(AW, 420) * 6.283, yb = auroraH * (y0 + .1 * Math.sin(q * 1.05 + ph) + .045 * Math.sin(q * 2.3 + ph * 2));
+        const ray = .5 + .2 * Math.sin(q * 7 + ph) + .16 * Math.sin(q * 17.3 + ph * 3) + .14 * Math.sin(q * 39 + ph);
+        const hh = auroraH * hf * (.75 + .45 * ray), v = a * (.3 + .7 * ray) * (.55 + .45 * Math.sin(q * .9 + ph * 1.6));
+        const gr = x.createLinearGradient(0, yb - hh, 0, yb + hh * .22);
+        gr.addColorStop(0, `rgba(${hi},0)`); gr.addColorStop(.35, `rgba(${hi},${v * .35})`); gr.addColorStop(.62, `rgba(${mid},${v * .7})`); gr.addColorStop(.8, `rgba(${lo},${v})`); gr.addColorStop(.9, `rgba(${lo},${v * .38})`); gr.addColorStop(1, `rgba(${lo},0)`);
+        x.fillStyle = gr; x.fillRect(px, yb - hh, 4, hh * 1.22);
+      }
+    }
+    c2.getContext('2d').drawImage(c, 0, 0);
+  }
+  // แสงฟุ้ง + ลำแสงรอบดาว (หมุนด้วย CSS จะได้ไม่ต้องวาดใหม่ทุกเฟรม)
+  function paintRays() {
+    const R = star.r * 3.6, S = Math.ceil(R * 2);
+    for (const id of ['rays', 'rays2']) {
+      const c = $(id); c.width = S; c.height = S;
+      Object.assign(c.style, {left: `${star.x - R}px`, top: `${star.y - R}px`, width: `${S}px`, height: `${S}px`});
+      const x = c.getContext('2d'); x.translate(R, R);
+      if (id === 'rays') {
+        const hr = star.r * 2.6, hg = x.createRadialGradient(0, 0, 0, 0, 0, hr);
+        hg.addColorStop(0, 'rgba(255,245,200,.95)'); hg.addColorStop(.12, 'rgba(255,220,130,.6)'); hg.addColorStop(.4, 'rgba(255,190,90,.16)'); hg.addColorStop(1, 'rgba(255,170,80,0)');
+        x.fillStyle = hg; x.beginPath(); x.arc(0, 0, hr, 0, 7); x.fill();
+      }
+      const gr = x.createRadialGradient(0, 0, 0, 0, 0, R); gr.addColorStop(0, 'rgba(255,236,170,.85)'); gr.addColorStop(.3, 'rgba(255,220,130,.3)'); gr.addColorStop(1, 'rgba(255,220,130,0)');
+      x.fillStyle = gr;
+      for (let i = 0; i < 16; i++) {
+        const a = i / 16 * Math.PI * 2, w = i % 2 ? .045 : .085, L = i % 2 ? R * .7 : R;
+        x.beginPath(); x.moveTo(0, 0); x.lineTo(Math.cos(a - w) * L, Math.sin(a - w) * L); x.lineTo(Math.cos(a + w) * L, Math.sin(a + w) * L); x.closePath(); x.fill();
+      }
+    }
+  }
+
+  function paintGround(x) {
+    const hy = groundY - Math.max(18, H * .06);
+    const hill = px => hy + Math.sin(px * .013 + 1.2) * H * .022 + Math.sin(px * .037) * H * .008;
+    x.beginPath(); x.moveTo(0, H);
+    for (let px = 0; px <= W + 6; px += 6) x.lineTo(px, hill(px));
+    x.lineTo(W, H); x.closePath();
+    let gr = x.createLinearGradient(0, hy - H * .03, 0, groundY + 10);
+    gr.addColorStop(0, '#46559e'); gr.addColorStop(1, '#262f6e'); x.fillStyle = gr; x.fill();
+    // ต้นสนไกลๆ
+    for (const [fx, hs] of [[.04, .9], [.1, .6], [.17, .75], [.24, .5], [.76, .55], [.83, .8], [.9, .62], [.96, .95]]) {
+      const px = W * fx, py = hill(px) + 4, h = Math.min(46, H * .07) * hs;
+      for (let k = 0; k < 3; k++) {
+        const ty = py - h + k * h * .27, w = h * (.2 + k * .09);
+        x.fillStyle = '#18215a'; x.beginPath(); x.moveTo(px, ty); x.lineTo(px - w, ty + h * .42); x.lineTo(px + w, ty + h * .42); x.closePath(); x.fill();
+        x.fillStyle = 'rgba(210,222,255,.55)'; x.beginPath(); x.moveTo(px, ty); x.lineTo(px - w * .4, ty + h * .17); x.lineTo(px + w * .4, ty + h * .17); x.closePath(); x.fill();
+      }
+    }
+    // พื้นหิมะ
+    const edge = px => groundY + Math.sin(px * .021 + .5) * 4 + Math.sin(px * .057) * 2;
+    x.beginPath(); x.moveTo(0, H);
+    for (let px = 0; px <= W + 6; px += 6) x.lineTo(px, edge(px));
+    x.lineTo(W, H); x.closePath();
+    gr = x.createLinearGradient(0, groundY - 6, 0, H);
+    gr.addColorStop(0, '#a3b3ef'); gr.addColorStop(.12, '#7283cb'); gr.addColorStop(.5, '#414c95'); gr.addColorStop(1, '#262d68');
+    x.fillStyle = gr; x.fill();
+    x.beginPath(); for (let px = 0; px <= W + 6; px += 6) x[px ? 'lineTo' : 'moveTo'](px, edge(px));
+    x.strokeStyle = 'rgba(235,240,255,.75)'; x.lineWidth = 1.5; x.stroke();
+    x.save(); x.translate(W / 2, groundY + 10); x.scale(1, .3);
+    const wr = x.createRadialGradient(0, 0, 0, 0, 0, W * .55);
+    wr.addColorStop(0, 'rgba(255,205,130,.4)'); wr.addColorStop(1, 'rgba(255,205,130,0)');
+    x.fillStyle = wr; x.fillRect(-W, -W, W * 2, W * 2); x.restore();
+  }
+
+  // ---------- สไปรต์ ----------
+  function makeSprites() {
+    const rad = (S, stops) => { const {c, x} = mk(S, S); const gr = x.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2); for (const [o, col] of stops) gr.addColorStop(o, col); x.fillStyle = gr; x.fillRect(0, 0, S, S); return c; };
+    spr.glow = {}; spr.core = {};
+    for (const col of LIGHTC) {
+      spr.glow[col] = rad(48, [[0, hexA(col, 1)], [.15, hexA(col, .6)], [.45, hexA(col, .14)], [1, hexA(col, 0)]]);
+      const {c, x} = mk(16, 16);
+      x.fillStyle = col; x.beginPath(); x.arc(8, 8, 6, 0, 7); x.fill();
+      const hg = x.createRadialGradient(6.5, 6.5, 0, 8, 8, 6); hg.addColorStop(0, 'rgba(255,255,255,.95)'); hg.addColorStop(.5, 'rgba(255,255,255,.35)'); hg.addColorStop(1, 'rgba(255,255,255,0)');
+      x.fillStyle = hg; x.beginPath(); x.arc(8, 8, 6, 0, 7); x.fill();
+      spr.core[col] = c;
+    }
+    spr.bokeh = ['#ffc65a', '#ff7fbf', '#7fd8ff'].map(col => rad(48, [[0, hexA(col, .8)], [.7, hexA(col, .5)], [.86, hexA(col, .7)], [1, hexA(col, 0)]]));
+    spr.flake = rad(16, [[0, 'rgba(255,255,255,1)'], [.45, 'rgba(255,255,255,.6)'], [1, 'rgba(255,255,255,0)']]);
+    // เมฆบางหน้าพระจันทร์
+    {
+      const {c, x} = mk(240, 72, 1);
+      for (const [cx, cy, r, sx, a] of [[120, 40, 15, 6.5, .5], [84, 36, 13, 4, .42], [150, 33, 14, 3.8, .45], [112, 28, 11, 3, .35], [178, 42, 9, 4.5, .35], [58, 43, 8, 5, .3]]) {
+        x.save(); x.translate(cx, cy); x.scale(sx, 1); const gr = x.createRadialGradient(0, 0, 0, 0, 0, r);
+        gr.addColorStop(0, `rgba(176,166,228,${a})`); gr.addColorStop(.5, `rgba(150,140,215,${a * .45})`); gr.addColorStop(1, 'rgba(130,120,205,0)'); x.fillStyle = gr; x.fillRect(-r, -r, r * 2, r * 2); x.restore();
+      }
+      spr.cloud = c;
+    }
+    // แสงแฉก 4 แฉก
+    {
+      const S = 64, {c, x} = mk(S, S); x.translate(S / 2, S / 2);
+      for (const [sx, sy] of [[1, .05], [.05, 1]]) {
+        x.save(); x.scale(sx, sy);
+        const gr = x.createRadialGradient(0, 0, 0, 0, 0, S / 2); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.3, 'rgba(255,245,210,.55)'); gr.addColorStop(1, 'rgba(255,240,200,0)');
+        x.fillStyle = gr; x.beginPath(); x.arc(0, 0, S / 2, 0, 7); x.fill(); x.restore();
+      }
+      const g2 = x.createRadialGradient(0, 0, 0, 0, 0, S * .16); g2.addColorStop(0, 'rgba(255,255,255,1)'); g2.addColorStop(1, 'rgba(255,240,200,0)');
+      x.fillStyle = g2; x.beginPath(); x.arc(0, 0, S * .16, 0, 7); x.fill();
+      spr.flare = c;
+    }
+    const R0 = cw * 2.3;
+    spr.balls = BALLS.map(([b, l, d]) => [ballSprite(R0, b, l, d, false), ballSprite(R0, b, l, d, true)]);
+    spr.cane = caneSprite(R0); spr.ostar = ostarSprite(R0);
+    const su = Math.max(.72, Math.min(1.7, W / 325, H / 380));
+    spr.santa = {u: su, sleigh: [], deer: [], rud: []};
+    for (let f = 0; f < NF; f++) { spr.santa.sleigh.push(sleighSprite(su, f)); spr.santa.deer.push(deerSprite(su, f, false)); spr.santa.rud.push(deerSprite(su, f, true)); }
+    for (const o of orns) {
+      o.spr = o.type === 'cane' ? spr.cane : o.type === 'star' ? spr.ostar : spr.balls[o.ci][o.band ? 1 : 0];
+      const k = o.R / o.spr.R * (o.type === 'cane' ? .8 : 1); o.w = o.spr.w * k; o.h = o.spr.h * k;
+      o.hook = o.type === 'cane' ? 0 : cw * (.5 + (o.ph / 6.28) * .9);
+      o.x = o.xc; o.y = o.yc - o.h * (o.type === 'cane' ? .25 : o.type === 'star' ? .55 : .62) - o.hook;
+    }
+  }
+  function ballSprite(R, base, light, dark, band) {
+    const capH = R * .45, w = R * 2 + 2, h = R * 2 + capH + 2, {c, x} = mk(w, h);
+    const bx = w / 2, by = capH + R;
+    x.strokeStyle = '#e8cf86'; x.lineWidth = Math.max(.8, R * .08); x.beginPath(); x.arc(bx, capH * .34, capH * .26, Math.PI, 0); x.stroke();
+    const cg = x.createLinearGradient(bx - R * .3, 0, bx + R * .3, 0); cg.addColorStop(0, '#9a6a14'); cg.addColorStop(.45, '#ffe9a0'); cg.addColorStop(1, '#8a5a0c');
+    x.fillStyle = cg; x.fillRect(bx - R * .3, capH * .32, R * .6, capH * .7 + R * .1);
+    const gr = x.createRadialGradient(bx - R * .35, by - R * .4, R * .05, bx, by, R * 1.05);
+    gr.addColorStop(0, '#ffffff'); gr.addColorStop(.16, light); gr.addColorStop(.6, base); gr.addColorStop(1, dark);
+    x.fillStyle = gr; x.beginPath(); x.arc(bx, by, R, 0, 7); x.fill();
+    if (band) {
+      x.save(); x.beginPath(); x.arc(bx, by, R, 0, 7); x.clip();
+      x.strokeStyle = 'rgba(255,246,215,.92)'; x.lineWidth = R * .26; x.beginPath(); x.ellipse(bx, by - R * .08, R, R * .34, 0, 0, Math.PI); x.stroke();
+      x.fillStyle = dark; for (let k = -2; k <= 2; k++) { const u = k / 2.6; x.beginPath(); x.arc(bx + u * R, by - R * .08 + Math.sqrt(1 - u * u) * R * .34, R * .07, 0, 7); x.fill(); }
+      x.restore();
+    }
+    x.strokeStyle = 'rgba(255,255,255,.35)'; x.lineWidth = R * .08; x.beginPath(); x.arc(bx, by, R * .78, .25, 1.3); x.stroke();
+    x.fillStyle = 'rgba(255,255,255,.9)'; x.beginPath(); x.ellipse(bx - R * .36, by - R * .42, R * .2, R * .11, -.7, 0, 7); x.fill();
+    return {c, w, h, R};
+  }
+  function caneSprite(R) {
+    const lw = R * .42, w = R * 1.9, h = R * 3.3, {c, x} = mk(w, h);
+    const sx = w - lw * .8, cr = R * .55;
+    const path = () => { x.beginPath(); x.moveTo(sx, h - lw * .6); x.lineTo(sx, cr + lw * .6); x.arc(sx - cr, cr + lw * .6, cr, 0, Math.PI, true); x.lineTo(sx - cr * 2, cr * 1.5 + lw * .6); };
+    x.lineJoin = 'round';
+    x.lineCap = 'round'; path(); x.strokeStyle = '#f6f1ea'; x.lineWidth = lw; x.stroke();
+    x.lineCap = 'butt'; x.setLineDash([lw * .5, lw * .5]); path(); x.strokeStyle = '#e0243c'; x.lineWidth = lw * .92; x.stroke(); x.setLineDash([]);
+    x.lineCap = 'round'; x.save(); x.translate(-lw * .18, 0); path(); x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = lw * .18; x.stroke(); x.restore();
+    return {c, w, h, R};
+  }
+  function ostarSprite(R) {
+    const w = R * 2.4, h = w + R * .3, {c, x} = mk(w, h), sx = w / 2, sy = R * .3 + w / 2;
+    const p = new Path2D(starPath(sx, sy, R * 1.12, R * .5));
+    const gr = x.createRadialGradient(sx - R * .3, sy - R * .35, R * .05, sx, sy, R * 1.2);
+    gr.addColorStop(0, '#fffbe6'); gr.addColorStop(.35, '#ffd451'); gr.addColorStop(1, '#b97a12');
+    x.fillStyle = gr; x.fill(p); x.strokeStyle = '#8a5a0c'; x.lineWidth = R * .07; x.stroke(p);
+    x.strokeStyle = '#e8cf86'; x.lineWidth = Math.max(.8, R * .08); x.beginPath(); x.moveTo(sx, 0); x.lineTo(sx, sy - R * 1.1); x.stroke();
+    return {c, w, h, R};
+  }
+
+  // ซานต้า เลื่อน และกวาง: หันขวา วาดเป็นภาพย่อย NF ท่า แล้วค่อยต่อขบวนตอนบิน
+  const NF = 10;
+  function ink(w, h, s) {
+    const {c, x} = mk(w * s, h * s); x.scale(s, s); x.lineCap = x.lineJoin = 'round';
+    const P = (d, f, st, lw) => { const p = new Path2D(d); if (f) { x.fillStyle = f; x.fill(p); } if (st) { x.strokeStyle = st; x.lineWidth = lw; x.stroke(p); } };
+    const O = (cx, cy, rx, ry, f, r = 0) => { x.fillStyle = f; x.beginPath(); x.ellipse(cx, cy, rx, ry, r, 0, 7); x.fill(); };
+    const L = (x0, y0, x1, y1, ...cs) => { const gr = x.createLinearGradient(x0, y0, x1, y1); cs.forEach((k, i) => gr.addColorStop(i / (cs.length - 1), k)); return gr; };
+    return {c, x, P, O, L};
+  }
+  // ขอบเรืองแสงอุ่นๆ ให้ลอยเด่นจากฟ้า
+  function rim(A, w, h, s) {
+    const {c, x} = mk(w * s, h * s); x.shadowColor = 'rgba(255,222,150,.6)'; x.shadowBlur = 4 * dpr;
+    x.drawImage(A, 0, 0, w * s, h * s); return {c, w: w * s, h: h * s};
+  }
+  function sleighSprite(s, f) {
+    const w = 84, h = 82, A = ink(w, h, s), {x, P, O, L} = A, wv = Math.sin(f / NF * 6.283);
+    x.translate(9, 16);
+    const gold = L(0, 20, 0, 58, '#fff0b0', '#f0b93a', '#b97a12'), red = L(24, 0, 50, 40, '#ff5b66', '#d81f38', '#a50f26');
+    // กล่องของขวัญโผล่จากถุง
+    const box = (bx, by, r, bw, bh, c1, c2, rb) => { x.save(); x.translate(bx, by); x.rotate(r); x.fillStyle = L(-bw / 2, 0, bw / 2, 0, c1, c2); x.fillRect(-bw / 2, -bh / 2, bw, bh); x.fillStyle = rb; x.fillRect(-1, -bh / 2, 2, bh); x.fillRect(-bw / 2, -1, bw, 2); O(-1.7, -bh / 2 - 1, 1.8, 1.2, rb, .5); O(1.7, -bh / 2 - 1, 1.8, 1.2, rb, -.5); x.restore(); };
+    box(13.5, 7.5, -.3, 9, 9, '#4fa6ff', '#2566d6', '#fff1c9'); box(23.5, 4.5, .16, 9.5, 10, '#3fc982', '#168a4e', '#ffd451');
+    P('M7.500 13V4.500Q7.500 1.500 4.800 1.500T2 4', null, '#fff', 2.2); x.setLineDash([2, 2]); P('M7.500 13V4.500Q7.500 1.500 4.800 1.500T2 4', null, '#e5303f', 2.2); x.setLineDash([]);
+    // ถุง
+    P('M7 34C2 24 5 13 11 10.500C17 8.500 25 8.500 29 11C35 16 34 28 31 36Z', L(6, 10, 32, 34, '#f6dcae', '#cf9f5f', '#8f5f2c'));
+    P('M9.500 11.500Q19 7.500 30 11.500', null, '#fff0cf', 2.6); P('M13 16Q11 24 13 31M21 15Q21 23 20 30', null, 'rgba(120,72,28,.35)', 1.1);
+    // แขนโบกมือ
+    x.save(); x.translate(45, 28); x.rotate(.62 + wv * .3);
+    P('M0 0L0 -13', null, '#c3162f', 6.4); P('M-1.400 -1L-1.400 -12', null, 'rgba(255,255,255,.22)', 1.4); P('M-2.300 -14H2.300', null, '#fff', 4); O(0, -18.6, 3.2, 3.5, '#2aa765'); O(-3, -17.6, 1.4, 2, '#2aa765', -.6); O(-.8, -19.8, 1.1, 1.1, 'rgba(255,255,255,.35)');
+    x.restore();
+    // ตัว
+    P('M28 42C26 29 31 22 39.500 22C48 22 52 30 50.500 42Z', red);
+    P('M43 24Q45.500 32 45 41', null, '#fff', 3.4); P('M28 35.500Q40 38.500 50.500 35', null, '#2b1a1f', 3); x.fillStyle = '#ffd451'; x.fillRect(42.6, 34.4, 4.2, 4); x.fillStyle = '#2b1a1f'; x.fillRect(43.9, 35.6, 1.6, 1.6);
+    // หัว
+    O(40, 14.5, 7.6, 7.4, L(34, 8, 46, 22, '#ffe4c8', '#ffc9a0'));
+    O(36.6, 17, 1.9, 1.3, 'rgba(255,105,105,.55)'); O(46, 16.6, 1.5, 1.2, 'rgba(255,105,105,.55)');
+    P('M32.400 13.500C30 21 32.500 30.500 41.500 31C50.500 30.500 51 21 47.600 14C47 18.500 44.500 19 42.500 18.200C39 19.800 34 18.800 32.400 13.500Z', L(34, 14, 46, 32, '#ffffff', '#f3f6ff', '#c9d4ee'));
+    P('M36 24Q37.500 27 40 28M42 25Q43.500 27 45.500 27', null, 'rgba(150,165,205,.55)', .8);
+    P('M35 19.600C37 16.800 41 17 42.400 18.800C44 17 47.200 17.200 48.600 19.200C46.600 22 43.600 21.600 42.400 20.200C40.600 22 37 22 35 19.600Z', '#fff', 'rgba(170,182,215,.6)', .4);
+    O(42.8, 16.2, 1.8, 1.5, '#ff9c86'); O(42.3, 15.7, .6, .45, 'rgba(255,255,255,.7)');
+    P('M37.400 13.800Q38.700 12 40 13.800M44.600 13.600Q45.700 12 46.800 13.600', null, '#3a2430', 1.1); P('M37 10.800Q38.600 9.800 40 10.700M44.500 10.500Q45.700 9.800 46.800 10.700', null, '#fff', 1.2);
+    // หมวก
+    P(`M32 10.500C30 4 24 3.500 ${20 - wv} ${8 + wv}C20 -3 37 -8.500 47.800 8.500Z`, red); P('M30 1.500Q36 -2 41 1', null, 'rgba(255,255,255,.3)', 1.5);
+    O(19.6 - wv, 9.4 + wv, 3.2, 3.2, '#fff'); O(18.9 - wv, 10.4 + wv, 1.8, 1.4, 'rgba(180,195,230,.55)');
+    P('M32.200 10.200Q40 6.400 47.600 8.600', null, '#fff', 4.4); P('M32.600 11.400Q40 7.800 47.400 9.900', null, 'rgba(180,195,230,.45)', 1);
+    // แขนถือสายบังเหียน
+    P('M34.500 29.500Q39 37 50 33.500', null, '#b81530', 6.2); P('M35 28.500Q39.500 34.500 49 32', null, 'rgba(255,255,255,.25)', 1.4); O(50.6, 33.2, 2.3, 3.7, '#fff', .15); O(54, 32.6, 3.1, 2.9, '#2aa765');
+    // ตัวเลื่อน
+    P('M4 52.500Q6.500 60 15 60H55Q68.500 60 68.500 49.500Q68.500 43 62.500 43.500Q58.500 44.500 60.500 48.500', null, '#8f5b0c', 3.6); P('M4 52Q6.500 59.300 15 59.300H55Q67.800 59.300 67.800 49.500Q67.800 43.700 62.500 44.200Q59.300 45 61 48', null, gold, 2.3);
+    P('M18 50L16.500 59M46 50L48.500 59', null, '#d79a24', 2.4);
+    P('M8 21C3 19.500 .5 25.500 4.500 28.500C8 32 7 46 16 51.500H48C59.500 51.500 65.500 43 63.500 33C62.500 26 55.500 26.500 55.500 31.500C55.500 37 51 39.500 45 39.500H28C19 39.500 16.500 33 15 26.500C13.800 21.500 11 20.800 8 21Z', L(0, 24, 10, 54, '#ff6b72', '#d71f39', '#8c0d24'));
+    P('M10.500 31C11.500 40 14 46 19.500 49', null, 'rgba(255,255,255,.38)', 1.7); P('M16 51H48C54 51 58.500 48.500 61 44.500', null, 'rgba(70,0,16,.4)', 1.8);
+    P('M4.500 28.500C.5 25.500 3 19.500 8 21C11 20.800 13.800 21.500 15 26.500C16.500 33 19 39.500 28 39.500H45C51 39.500 55.500 37 55.500 31.500C55.500 26.500 62.500 26 63.500 33', null, gold, 2.4);
+    P('M18 45.500Q22 41.800 26 45.500T34 45.500T42 45.500T50 45Q56 44 57.500 38.500', null, '#ffe08a', 1.1);
+    ['#fff6d0', '#7dff9e', '#8fd3ff', '#ffb0dc', '#fff6d0'].forEach((k, i) => { O(22 + i * 8, i % 2 ? 47.3 : 43.8, 1.35, 1.35, k); });
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    return rim(A.c, w, h, s);
+  }
+  function deerSprite(s, f, rudolph) {
+    const w = 66, h = 66, A = ink(w, h, s), {x, P, O, L} = A, a = f / NF * 6.283;
+    x.translate(8, 20);
+    const fur = L(0, 8, 0, 30, '#d0925a', '#a9692f', '#80491f');
+    const leg = (hx, hy, ph, front, far) => {
+      const q = a + ph, t1 = (front ? .5 : -.35) + .8 * Math.sin(q), t2 = t1 - (front ? .25 + .75 * (.5 + .5 * Math.cos(q)) : .3 + .5 * (.5 - .5 * Math.cos(q)));
+      const kx = hx + Math.sin(t1) * 8, ky = hy + Math.cos(t1) * 8, ex = kx + Math.sin(t2) * 8, ey = ky + Math.cos(t2) * 8;
+      const c1 = far ? '#6b3c19' : '#9a5d2a', c2 = far ? '#5a3214' : '#85501f';
+      P(`M${hx} ${hy}L${kx} ${ky}`, null, c1, 4.2); P(`M${kx} ${ky}L${ex} ${ey}`, null, c2, 2.7);
+      P(`M${ex - Math.sin(t2) * .6} ${ey - Math.cos(t2) * .6}L${ex + Math.sin(t2)} ${ey + Math.cos(t2)}`, null, '#2e1a12', 3);
+    };
+    leg(13.5, 24.5, .7, false, true); leg(31, 24.5, 3.9, true, true);
+    // หาง
+    P('M9 17C5 13 2 13 1.500 16.500C2.500 19.500 6 21 9 20.500Z', '#a9692f'); P('M7.500 19.500C5 20.500 2.500 19 1.800 16.800C4 18 6 18 8 18Z', '#fff1d8');
+    // เขาด้านไกล
+    P('M40 0C39.500 -5 38 -8.500 35.500 -11.500M39.300 -4.500C41.500 -6.500 42.500 -9 42.500 -12M37.700 -8.800C38.800 -11 39 -13 38.600 -15', null, '#c49a5c', 1.7);
+    P('M8 19C7.500 13 13 11.500 20 13.500C26 15 29 12.500 33 14C38 17.500 36 27 29.500 28.500C24 29.500 19.500 26 14.500 28C9.500 28.500 8 25 8 19Z', fur);
+    P('M27.500 17C30 12 31.500 7 33.800 2.500L41.500 7.500C40 13 39 19.500 33.500 24.500Z', fur); P('M38.600 10.500C39.500 15.500 38 21 33 25.500C31.800 20.500 34.500 14.500 38.600 10.500Z', '#f7e2c0');
+    O(20, 26.2, 7, 1.6, 'rgba(255,232,200,.3)');
+    // หัว
+    P('M35.200 .8C31.500 -2.500 28.600 -1.800 28 .6C30 3.600 33.500 4 36.500 3Z', '#a9692f'); P('M34 1.200C32 -.4 30.500 -.4 29.800 .7C31.300 2.200 33 2.500 34.800 2.300Z', '#f3b7a4');
+    O(39.8, 3.4, 5.9, 4.9, L(36, -1, 43, 8, '#d0925a', '#a9692f'), .25); O(45.2, 5.7, 4.1, 3.1, '#f0d3a8', .22);
+    P('M43.500 7.800Q45.500 9 47.400 7.900', null, '#6b3c19', .7);
+    if (rudolph) { O(48.6, 4.4, 2.5, 2.3, '#ff2f45'); O(47.9, 3.6, .8, .6, 'rgba(255,255,255,.85)'); } else O(48.4, 4.6, 1.9, 1.6, '#3a2318');
+    O(41.4, 2.2, 1.35, 1.75, '#241614'); O(41.9, 1.5, .55, .6, '#fff'); O(40.4, 5.8, 1.5, .9, 'rgba(255,120,110,.45)');
+    P('M37 -.8C35.500 -6 32.500 -9 28.500 -11.500M35 -5.400C37.500 -7.500 38.200 -10 38 -13M31.800 -9.200C32.600 -11.500 32.400 -13.500 31.500 -15.500', null, '#8a6530', 2.6);
+    P('M37 -.8C35.500 -6 32.500 -9 28.500 -11.500M35 -5.400C37.500 -7.500 38.200 -10 38 -13M31.800 -9.200C32.600 -11.500 32.400 -13.500 31.500 -15.500', null, '#f7e2b2', 1.8);
+    // ผ้าคลุม ปลอกคอ กระดิ่ง
+    P('M14.500 12.700C18 12.800 21.500 14.200 26 13.900L27 23C22.500 25 18 24.800 14 23.400Z', L(14, 12, 26, 25, '#f24457', '#b81530')); P('M14 23.400C18 24.800 22.500 25 27 23', null, '#ffd451', 1.7); O(20.4, 18.6, 1.9, 1.9, '#ffe08a');
+    P('M29.200 13.500Q34 19 39.200 14', null, '#d81f38', 3); P('M29.200 13.500Q34 19 39.200 14', null, 'rgba(255,220,130,.8)', .7); O(35, 18.6, 2.3, 2.3, L(33, 16, 37, 21, '#fff3b8', '#e0a023')); O(34.4, 17.9, .7, .6, '#fff');
+    leg(12, 25, 0, false, false); leg(29.500, 25, 3.2, true, false);
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    return rim(A.c, w, h, s);
+  }
+
+  // ---------- วาด ----------
+  let last = 0, nextShoot = 4, shoot = null;
+  let sleigh = null, passN = 0, nextHeart = 0, heartN = 0, trail = [], moonGlow = 0, moonN = 0, moonLast = 0;
+  let rockets = [], fwp = [], fwFlash = [], fwUntil = 0;
+  function drawBokeh(front, t, dt, fa) {
+    for (const b of bokeh) {
+      if (b.front !== front) continue;
+      b.y -= b.v * dt; if (b.y < -b.r * 2) { b.y = H + b.r; b.x = Math.random() * W; }
+      g.globalAlpha = fa * b.a * (.7 + .3 * Math.sin(t * .8 + b.ph)) * (front ? .7 : 1);
+      g.drawImage(spr.bokeh[b.ci], b.x + Math.sin(t * .3 + b.ph) * 12 - b.r, b.y - b.r, b.r * 2, b.r * 2);
+    }
+  }
+  function frame(now) {
+    requestAnimationFrame(frame);
+    const t = now / 1000;
+    if (t - last < (state.modal >= 0 ? 1 / 12 : 1 / 30) - .004 || !W) return;
+    const dt = Math.min(0.1, t - last); last = t;
+    const bt = reduce ? 99 : t - t0;
+    // เครื่องช้า: ลดความละเอียดลงหน่อยครั้งเดียว ให้ภาพยังลื่น
+    if (!perfDone && state.modal < 0 && bt > 5 && !document.hidden) {
+      perfN++; perfT += dt;
+      if (perfN >= 45) { perfDone = true; if (perfT / perfN > .05 && dpr > 1.5) { dprCap = 1.5; layout(); return; } }
+    }
+    const fa = Math.min(1, bt / 2), PR = Math.max(40, W * 0.12);
+
+    g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+    g.clearRect(0, 0, W, H);
+    g.globalCompositeOperation = 'lighter';
+    g.fillStyle = '#fff';
+    for (const s of skyStars) { g.globalAlpha = s.a * (.3 + .7 * Math.max(0, Math.sin(t * s.sp + s.ph))); g.fillRect(s.x, s.y, s.r, s.r); }
+    for (const s of bigStars) { const a = Math.max(0, Math.sin(t * s.sp + s.ph)), z = s.s * (.5 + .6 * a); g.globalAlpha = .25 + .75 * a; g.drawImage(spr.flare, s.x - z / 2, s.y - z / 2, z, z); }
+    if (!reduce && t > nextShoot) { shoot = {t, x: W * (.35 + Math.random() * .65), y: H * (.03 + Math.random() * .2), vx: -(220 + Math.random() * 120), vy: 90 + Math.random() * 60}; nextShoot = t + 5 + Math.random() * 6; }
+    if (shoot) {
+      const k = t - shoot.t;
+      if (k > 1) shoot = null;
+      else {
+        const x = shoot.x + shoot.vx * k, y = shoot.y + shoot.vy * k, a = Math.sin(Math.PI * k), ex = x - shoot.vx * .28, ey = y - shoot.vy * .28;
+        const lg = g.createLinearGradient(x, y, ex, ey); lg.addColorStop(0, `rgba(255,255,255,${a})`); lg.addColorStop(1, 'rgba(255,255,255,0)');
+        g.globalAlpha = 1; g.strokeStyle = lg; g.lineWidth = 1.8; g.beginPath(); g.moveTo(x, y); g.lineTo(ex, ey); g.stroke();
+      }
+    }
+
+    // แสงจันทร์หายใจเบาๆ และเมฆบางลอยผ่าน
+    {
+      const z = moon.r * 4.6;
+      g.globalAlpha = .13 + .08 * Math.sin(t * .9); g.drawImage(spr.glow['#ffd451'], moon.x - z / 2, moon.y - z / 2, z, z);
+      g.globalCompositeOperation = 'source-over';
+      for (const [n, dy, sc, sp] of [[0, .72, 1, 26], [1, -.74, .72, 37], [2, 1.05, 1.25, 31]]) {
+        const k = reduce ? .42 + n * .1 : ((t / sp + n * .37) % 1), w = moon.r * 3.6 * sc, h = w * .3;
+        g.globalAlpha = Math.sin(Math.PI * k) * .5; g.drawImage(spr.cloud, moon.x - moon.r * 4.2 + moon.r * 8.4 * k - w / 2, moon.y + moon.r * dy - h / 2, w, h);
+      }
+      g.globalCompositeOperation = 'lighter';
+    }
+    // พระจันทร์เรืองแสงตอนแตะ (ใบ้เบาๆ ว่ามีอะไรซ่อนอยู่)
+    if (moonGlow > 0) {
+      const z = moon.r * (3.4 + 3 * moonGlow);
+      g.globalAlpha = moonGlow * .75; g.drawImage(spr.glow['#fff1c9'], moon.x - z / 2, moon.y - z / 2, z, z);
+      moonGlow = Math.max(0, moonGlow - dt * .8);
+    }
+    // พลุ (อยู่หลังต้นไม้)
+    if (rockets.length || fwp.length || fwFlash.length) drawFireworks(t, dt);
+    // พลุหัวใจยิงขึ้นเองเรื่อยๆ (พักตอนเปิดการ์ดอยู่ หรือตอนพลุลับกำลังจุด)
+    if (!reduce && bt > 4.6 && t > nextHeart) {
+      if (state.modal >= 0 || t < fwUntil) nextHeart = Math.max(t + .7, fwUntil + .4);
+      else { launchHeart(t); nextHeart = t + 1 + Math.random() * .7; }
+    }
+    // ซานต้าบินวนรอบต้นไม้: ไปทางขวาบินหน้าต้นไม้ กลับทางซ้ายบินหลังต้นไม้ผ่านพระจันทร์
+    if (bt > 4.2) moveSanta(t);
+    drawTrail(t, false);
+    if (sleigh && !sleigh.front) drawSanta(t, sleigh);
+    drawBokeh(false, t, dt, fa);
+    for (const s of glints) { const a = Math.max(0, Math.sin(t * s.sp + s.ph)) ** 10; if (a < .03) continue; g.globalAlpha = a; g.drawImage(spr.flare, s.x - s.s / 2, s.y - s.s / 2, s.s, s.s); }
+
+    // ดาว: แสงฟุ้ง + ลำแสงหมุนอยู่ใน #rays (CSS)
+    const sa = Math.min(1, Math.max(0, (bt - 2.3) / .9));
+    if (!starLit && bt > 2.3) { starLit = true; stage.classList.add('star'); }
+    g.globalCompositeOperation = 'source-over';
+
+    // ตัวอักษร
+    const flow = Math.floor(t * 3), L = WORD.length;
+    for (const c of cells) {
+      let p = 1;
+      if (bt < c.d + 1) { p = bt - c.d; if (p <= 0) continue; p = 1 - (1 - p) ** 3; }
+      let x = c.x, y = c.y;
+      if (p < 1) { y += (1 - p) * (H * 0.4 + c.ph * 24); x += (1 - p) * Math.sin(c.ph * 3) * 50; }
+      if (ptr.on) {
+        const dx = x + cw / 2 - ptr.x, dy = y + chh / 2 - ptr.y, dd = Math.hypot(dx, dy);
+        if (dd < PR && dd > 0.1) { const push = (1 - dd / PR) ** 2 * PR * 0.55; x += dx / dd * push; y += dy / dd * push; }
+      }
+      let a = p, col = c.col;
+      if (c.k === 4) { const s = Math.sin(t * 4.5 - c.x * .07 + c.y * .03); a *= .72 + .28 * s; if (s > .82) col = '#fffbe6'; }
+      else if (c.k === 2) a *= 0.78 + 0.22 * Math.sin(t * 2.4 - c.dist * 5);
+      g.globalAlpha = a; g.fillStyle = col;
+      g.fillText(WORD[((c.i + c.j * 3 + (c.k === 0 ? flow : 0)) % L + L) % L], x, y);
+    }
+
+    // ของประดับ
+    for (const o of orns) {
+      const p = bt - o.d; if (p <= 0) continue;
+      const s = p >= .7 ? 1 : Math.max(.01, back(p / .7));
+      let x = o.x, y = o.y;
+      if (ptr.on) {
+        const dx = o.xc - ptr.x, dy = o.yc - ptr.y, dd = Math.hypot(dx, dy);
+        if (dd < PR && dd > 0.1) { const push = (1 - dd / PR) ** 2 * PR * 0.55; x += dx / dd * push; y += dy / dd * push; }
+      }
+      o.kick *= Math.exp(-dt * 2);
+      const ang = .06 * Math.sin(t * 1.3 + o.ph) + o.kick * Math.sin(t * 7 + o.ph);
+      g.globalAlpha = Math.min(1, p * 5);
+      g.save(); g.translate(x, y); g.rotate(ang); g.scale(s, s);
+      if (o.hook) { g.fillStyle = 'rgba(240,225,170,.75)'; g.fillRect(-.5, 0, 1, o.hook + 1); }
+      g.drawImage(o.spr.c, -o.w / 2, o.hook, o.w, o.h);
+      g.restore();
+    }
+
+    // ไฟกะพริบ
+    g.globalCompositeOperation = 'lighter';
+    for (const l of lights) {
+      const on = bt - (2.6 + l.idx * .016);
+      if (on <= 0) { l.a = 0; continue; }
+      const tw = .55 + .45 * Math.sin(t * l.sp + l.ph), ch = Math.max(0, Math.sin(t * 2.2 - l.idx * .42)) ** 6;
+      l.a = Math.min(1, Math.min(1, on * 3) * (tw * .7 + ch * .5 + flash));
+      let x = l.x, y = l.y;
+      if (ptr.on) {
+        const dx = x - ptr.x, dy = y - ptr.y, dd = Math.hypot(dx, dy);
+        if (dd < PR && dd > 0.1) { const push = (1 - dd / PR) ** 2 * PR * 0.55; x += dx / dd * push; y += dy / dd * push; }
+      }
+      l.dx = x; l.dy = y;
+      const z = cw * (l.big ? 4.6 + 3 * l.a : 2.6 + 1.8 * l.a);
+      g.globalAlpha = l.a * (l.big ? .85 : .7); g.drawImage(spr.glow[l.col], x - z / 2, y - z / 2, z, z);
+    }
+    g.globalCompositeOperation = 'source-over';
+    for (const l of lights) {
+      if (!l.a) continue;
+      const z = cw * (l.big ? 1.2 : .75);
+      g.globalAlpha = .5 + .5 * l.a; g.drawImage(spr.core[l.col], l.dx - z / 2, l.dy - z / 2, z, z);
+    }
+
+    // ประกายระยิบระยับ + ดาวเปล่งแสง
+    g.globalCompositeOperation = 'lighter';
+    if (!reduce && bt > 3 && cells.length) {
+      if (Math.random() < .6) { const c = cells[(Math.random() * cells.length) | 0]; if (c.k !== 1) glit.push({x: c.x + cw / 2, y: c.y + chh / 2, t}); }
+      if (Math.random() < .35) starSp.push({a: Math.random() * 6.28, v: star.r * (.5 + Math.random() * .9), t});
+    }
+    glit = glit.filter(s => t - s.t < .9);
+    for (const s of glit) { const a = Math.sin(Math.PI * (t - s.t) / .9), z = cw * 3.2 * a; g.globalAlpha = a; g.drawImage(spr.flare, s.x - z / 2, s.y - z / 2, z, z); }
+    starSp = starSp.filter(s => t - s.t < 1.6);
+    for (const s of starSp) {
+      const k = (t - s.t) / 1.6, d = star.r * .5 + s.v * k, z = cw * 2.6 * Math.sin(Math.PI * k);
+      g.globalAlpha = sa * Math.sin(Math.PI * k); g.drawImage(spr.flare, star.x + Math.cos(s.a) * d - z / 2, star.y + Math.sin(s.a) * d - z / 2, z, z);
+    }
+    if (sa > 0) {
+      const fz = star.r * 1.5 * (.85 + .2 * Math.sin(t * 2.3));
+      g.globalAlpha = sa * .7;
+      g.save(); g.translate(star.x, star.y); g.rotate(Math.sin(t * .5) * .15); g.drawImage(spr.flare, -fz / 2, -fz / 2, fz, fz); g.restore();
+      const ik = bt - 2.3;
+      if (ik > 0 && ik < 1.2) { g.globalAlpha = (1 - ik / 1.2) * .9; g.strokeStyle = '#ffe28a'; g.lineWidth = 3 * (1 - ik / 1.2) + .5; g.beginPath(); g.arc(star.x, star.y, star.r * (.6 + ik * 2.6), 0, 7); g.stroke(); }
+    }
+    g.globalCompositeOperation = 'source-over';
+    flash = Math.max(0, flash - dt * 1.2);
+
+    drawTrail(t, true);
+    if (sleigh && sleigh.front) drawSanta(t, sleigh);
+
+    // หิมะ
+    g.fillStyle = '#ffffff';
+    for (const f of flakes) {
+      f.y += f.v * dt; f.x += Math.sin(t * 0.8 + f.ph) * f.dr * dt;
+      if (f.y > H) { f.y = -12; f.x = Math.random() * W; }
+      if (f.L === 0) { g.globalAlpha = .5; g.fillRect(f.x, f.y, f.s, f.s); }
+      else if (f.L === 1) { g.globalAlpha = .35 + .25 * Math.sin(t + f.ph); g.fillText(f.ch, f.x, f.y); }
+      else { g.globalAlpha = .8; g.drawImage(spr.flake, f.x - f.s / 2, f.y - f.s / 2, f.s, f.s); }
+    }
+    sparks = sparks.filter(s => t - s.t < 1);
+    for (const s of sparks) {
+      const k = t - s.t;
+      g.globalAlpha = 1 - k; g.fillStyle = s.col;
+      g.fillText('*', s.x + s.vx * k, s.y + s.vy * k + 60 * k * k);
+    }
+    conf = conf.filter(c => t - c.t < 2);
+    for (const c of conf) {
+      const k = t - c.t;
+      g.globalAlpha = Math.min(1, (2 - k) * 2);
+      g.save(); g.translate(c.x + c.vx * k * (1 - k * .3), c.y + c.vy * k + 300 * k * k); g.rotate(c.r + c.vr * k); g.scale(1, Math.cos(t * 9 + c.r));
+      g.fillStyle = c.col; g.fillRect(-c.w / 2, -c.h / 2, c.w, c.h); g.restore();
+    }
+    g.globalCompositeOperation = 'lighter';
+    drawBokeh(true, t, dt, fa);
+    g.globalCompositeOperation = 'source-over';
+    g.globalAlpha = 1;
+    if (!giftsShown && bt > 3) { giftsShown = true; stage.classList.add('gin'); }
+    if (!merryShown && bt > 3.7) { merryShown = true; $('merry').classList.add('on'); }
+  }
+
+  function burst(x, y) {
+    const cols = ['#ff4d5e', '#ffd451', '#57c27d', '#ff8fd0', '#ffffff', '#8fd3ff'], now = performance.now() / 1000;
+    for (let n = 0; n < 50; n++) {
+      const a = -Math.PI / 2 + (Math.random() - .5) * 2, v = 160 + Math.random() * 280;
+      conf.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: now, col: cols[n % 6], w: 3 + Math.random() * 4, h: 2 + Math.random() * 2.5, r: Math.random() * 6.28, vr: (Math.random() - .5) * 14});
+    }
+  }
+  function popGift(i) {
+    const sr = stage.getBoundingClientRect(), r = giftBtns[i].getBoundingClientRect();
+    burst(r.left - sr.left + r.width / 2, r.top - sr.top + r.height * .3);
+    flash = 1;
+    [.3, .55, .8, 1].forEach((v, k) => setTimeout(() => chime(v), k * 90));
+  }
+
+  // ---------- เสียงกระดิ่ง ----------
+  let actx = null;
+  function chime(xf) {
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      const notes = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66];
+      const f = notes[Math.min(notes.length - 1, Math.floor(xf * notes.length))], now = actx.currentTime;
+      [1, 2.01, 3.98].forEach((m, j) => {
+        const os = actx.createOscillator(), gn = actx.createGain();
+        os.type = 'sine'; os.frequency.value = f * m;
+        gn.gain.setValueAtTime(0, now); gn.gain.linearRampToValueAtTime(0.14 / (j * 2 + 1), now + 0.01);
+        gn.gain.exponentialRampToValueAtTime(0.0001, now + 2.2 - j * 0.5);
+        os.connect(gn).connect(actx.destination); os.start(now); os.stop(now + 2.3);
+      });
+    } catch (e) {}
+  }
+
+  // ---------- ซานต้า + พลุลับ (แตะพระจันทร์ 5 ครั้ง) ----------
+  const TAIL = 40, GAP = 43;
+  function moveSanta(t) {
+    const u = spr.santa.u;
+    if (reduce) { sleigh = {front: false, dir: -1, s: u * .8, n: 2, v: .5, x: W - u * 40}; return; }
+    if (!sleigh) {
+      const front = passN % 2 === 1, n = W < 560 ? 2 : 3, s = u * (front ? 1 : .74), lead = (n * GAP + 42) * s;
+      sleigh = {t, front, dir: front ? 1 : -1, s, n, v: Math.random(), x0: front ? -lead : W + lead, sp: Math.max(62, W / 9.5) * (front ? 1 : .86)};
+      if (passN++ % 4 === 1) jingle();
+    }
+    const q = sleigh; q.x = q.x0 + q.dir * q.sp * (t - q.t);
+    if (q.dir > 0 ? q.x > W + TAIL * q.s : q.x < -TAIL * q.s) { sleigh = null; return; }
+    const y = santaY(q.x - q.dir * 30 * q.s, q) + 14 * q.s;
+    for (let n = 0; n < 2; n++) trail.push({x: q.x - q.dir * (30 + Math.random() * 14) * q.s, y: y + (Math.random() - .5) * 16 * q.s, t, f: q.front, z: q.s * (5 + Math.random() * 11), vx: (Math.random() - .5) * 26, vy: 10 + Math.random() * 26, gold: Math.random() < .45, ph: Math.random() * 6.28});
+  }
+  // ความสูงของเส้นทางบิน ณ ตำแหน่ง x
+  function santaY(x, q) {
+    const th = TT.treeH;
+    if (q.front) {
+      const k = Math.max(-.2, Math.min(1.2, x / W)), e = k * k * (3 - 2 * k), y0 = TT.treeTop + th * (.56 + q.v * .12), y1 = TT.treeTop + th * (.2 + q.v * .12);
+      return y0 + (y1 - y0) * e + Math.sin(k * 6.28) * th * .035;
+    }
+    const k = (x - moon.x) / Math.max(1, W - moon.x), yr = TT.treeTop + th * (.24 + q.v * .12);
+    return moon.y + moon.r * .12 + (yr - moon.y) * k * k * (k > 0 ? 1.5 - .5 * k : 1);
+  }
+  function drawSanta(t, q) {
+    const S = spr.santa, s = q.s, k0 = s / S.u, still = reduce, tt = still ? .3 : t;
+    const pt = (o, b) => { const x = q.x + q.dir * o * s; return {x, y: santaY(x, q) + b * s, a: Math.max(-.45, Math.min(.45, (santaY(x + 3, q) - santaY(x - 3, q)) / 6 * q.dir))}; };
+    // หางแสงทองตามหลังเลื่อน
+    g.globalCompositeOperation = 'lighter';
+    if (!still) for (let j = 0; j < 30; j++) {
+      const k = j / 30, p = pt(-30 - j * 4.6, 15 + Math.sin(j * .42 - t * 5) * 5 * k), z = (30 - 20 * k) * s;
+      g.globalAlpha = .5 * (1 - k) ** 1.3; g.drawImage(spr.glow[j % 3 ? '#ffd451' : '#ff8fd0'], p.x - z / 2, p.y - z / 2, z, z);
+    }
+    g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+    // จุดบนสไปรต์ (หน่วย u เทียบกับกลางภาพ) -> จุดบนจอ
+    const loc = (p, lx, ly) => { const co = Math.cos(p.a), si = Math.sin(p.a), X = lx * s, Y = ly * s; return [p.x + q.dir * (X * co - Y * si), p.y + X * si + Y * co]; };
+    const slp = pt(0, Math.sin(tt * 2.6) * 1.6), dp = [];
+    for (let i = 0; i < q.n; i++) dp.push(pt(56 + i * GAP, Math.sin(tt * 9 - i * 1.5) * 1.8 + 1));
+    const line = (a, b, sag, col, lw) => { g.strokeStyle = col; g.lineWidth = lw * s; g.beginPath(); g.moveTo(a[0], a[1]); g.quadraticCurveTo((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + sag * s, b[0], b[1]); g.stroke(); };
+    g.lineCap = 'round';
+    // สายลาก
+    let prev = loc(slp, 30, 14);
+    for (const p of dp) { line(prev, loc(p, -16, 4), 2, '#8f1a2b', 1.5); prev = loc(p, 6, 5); }
+    const put = (im, p) => { g.save(); g.translate(p.x, p.y); g.scale(q.dir, 1); g.rotate(p.a); g.drawImage(im.c, -im.w * k0 / 2, -im.h * k0 / 2, im.w * k0, im.h * k0); g.restore(); };
+    for (let i = q.n - 1; i >= 0; i--) { const f = Math.floor(tt * 15 + i * 4) % NF; put((i === q.n - 1 ? S.rud : S.deer)[f], dp[i]); }
+    put(S.sleigh[Math.floor(tt * 9) % NF], slp);
+    // สายบังเหียนจากมือซานต้า
+    let hand = loc(slp, 21, 7.6);
+    for (const p of dp) { const b = loc(p, 4.5, -4); line(hand, b, 5, '#ffd98a', .9); hand = b; }
+    // จมูกแดงเรืองแสง
+    const nz = loc(dp[q.n - 1], 23.6, -8.6), z = s * 26 * (1 + .18 * Math.sin(tt * 6));
+    g.globalCompositeOperation = 'lighter'; g.globalAlpha = .9; g.drawImage(spr.glow['#ff4d5e'], nz[0] - z / 2, nz[1] - z / 2, z, z);
+    g.globalAlpha = 1; if (!q.front) return;
+    g.globalCompositeOperation = 'source-over';
+  }
+  function drawTrail(t, front) {
+    if (!trail.length) return;
+    if (front) trail = trail.filter(p => t - p.t < 2);
+    g.globalCompositeOperation = 'lighter';
+    for (const p of trail) {
+      if (p.f !== front) continue;
+      const k = (t - p.t) / 2, z = p.z * (1 - k * .4);
+      g.globalAlpha = Math.max(0, (1 - k) ** 1.3 * (.65 + .35 * Math.sin(t * 11 + p.ph)));
+      g.drawImage(p.gold ? spr.glow['#ffd451'] : spr.flare, p.x + p.vx * k * 2 - z / 2, p.y + p.vy * k * 2 - z / 2, z, z);
+    }
+    if (front) g.globalCompositeOperation = 'source-over';
+  }
+  // พลุหัวใจทีละลูก สลับซ้ายขวา ขนาดและสีไม่ซ้ำกัน
+  function launchHeart(t) {
+    const n = heartN++, right = n % 2 === 0, r = Math.random(), k = n % 3 === 0 ? 1 : .55 + Math.random() * .3, m = Math.min(W, H) * .22 * k * 1.06;
+    const top = right ? H * .1 : Math.min(H * .3, moon.y + moon.r * 3);
+    rockets.push({at: t, x: Math.max(m, Math.min(W - m, W * (right ? .7 + r * .22 : .08 + r * .22))), y0: groundY - 10, ty: top + Math.random() * Math.max(20, H * .46 - top), dur: 1 + Math.random() * .3, kind: 'heart', soft: true, first: n === 0, k, pal: [0, 1, 2, 0, 3, 1][n % 6]});
+  }
+  // กระดิ่งเลื่อนเบาๆ (เฉพาะตอนเสียงเปิดอยู่แล้ว)
+  function jingle() {
+    if (!actx || actx.state !== 'running' || state.music === false) return;
+    try {
+      const now = actx.currentTime, out = verb || actx.destination;
+      for (let i = 0; i < 16; i++) {
+        const at = now + .6 + i * .19 + Math.random() * .05, f = [2349, 2637, 2960, 3136][i % 4], v = .02 * Math.sin(Math.PI * (i + .5) / 16);
+        for (const [m, vv, d] of [[1, v, .35], [2.76, v * .5, .18], [5.4, v * .25, .1]]) {
+          const o = actx.createOscillator(), gn = actx.createGain();
+          o.type = 'sine'; o.frequency.value = f * m;
+          gn.gain.setValueAtTime(.0001, at); gn.gain.exponentialRampToValueAtTime(vv, at + .003); gn.gain.exponentialRampToValueAtTime(.0001, at + d);
+          o.connect(gn); gn.connect(actx.destination); if (out !== actx.destination) gn.connect(out);
+          o.start(at); o.stop(at + d + .02);
+        }
+      }
+    } catch (e) {}
+  }
+  function moonTap() {
+    const now = performance.now() / 1000;
+    if (now < fwUntil) { chime(.95); moonGlow = 1; return; }
+    moonN = now - moonLast > 1.6 ? 1 : moonN + 1; moonLast = now;
+    moonGlow = Math.min(1, .25 + moonN * .17);
+    chime(Math.min(.99, .1 + moonN * .17));
+    if (moonN >= 5) { moonN = 0; fireworks(); }
+  }
+  function fireworks() {
+    const now = performance.now() / 1000, n = reduce ? 4 : 21, fin0 = now + (reduce ? 0 : (n - 3) * .36 + .7);
+    fwUntil = fin0 + (reduce ? 4 : 3.2);
+    for (let i = 0; i < n; i++) {
+      const fin = n - i <= 3, f = i - (n - 3), mid = !fin && i % 5 === 4;
+      const kind = fin ? ['willow', 'heart', 'peony'][f] : ['peony', 'ring', 'peony', 'willow'][i % 4];
+      const fx = fin ? [.22, .78, .5][f] : mid ? .38 + Math.random() * .24 : i % 2 ? .07 + Math.random() * .27 : .66 + Math.random() * .27;
+      const fy = fin ? [.2, .17, .06][f] : mid ? .03 + Math.random() * .05 : .05 + Math.random() * .3;
+      const at = reduce ? now + i * .6 : fin ? fin0 + f * .35 : now + i * .36 - (i % 4 === 3 ? .3 : 0) + Math.random() * .12;
+      rockets.push({at, x: W * fx, y0: groundY - 10, ty: H * fy, dur: reduce ? .01 : .95 + Math.random() * .35, kind, big: fin, pal: (i * 2 + (fin ? 1 : 0)) % 5});
+    }
+    nextHeart = Math.max(nextHeart, fwUntil + .4);
+  }
+  // จุดบนเส้นหัวใจ เว้นระยะเท่ากันทั้งเส้น
+  const heartPts = [];
+  function heartAt(u) {
+    if (!heartPts.length) {
+      let len = 0, px, py;
+      for (let i = 0; i <= 720; i++) {
+        const a = i / 720 * Math.PI * 2, hx = 16 * Math.sin(a) ** 3 / 17, hy = (-(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) - 2.5) / 17;
+        if (i) len += Math.hypot(hx - px, hy - py);
+        heartPts.push([hx, hy, len]); px = hx; py = hy;
+      }
+    }
+    const goal = u * heartPts[720][2]; let lo = 0, hi = 720;
+    while (hi - lo > 1) { const m = (lo + hi) >> 1; if (heartPts[m][2] > goal) hi = m; else lo = m; }
+    return heartPts[lo];
+  }
+  const HEARTP = [['#ff4d5e', '#ff8fd0'], ['#ff8fd0', '#fff1c9'], ['#ffd451', '#ff4d5e'], ['#8fd3ff', '#ff8fd0']];
+  const FWPAL = [['#ff4d5e', '#ffd451'], ['#7dff9e', '#fff1c9'], ['#8fd3ff', '#ff8fd0'], ['#ffd451', '#fff1c9'], ['#ff8fd0', '#8fd3ff']];
+  function explode(r, t) {
+    const fsc = Math.max(.8, Math.min(1.5, Math.min(W, H) / 420)), R = Math.min(W, H) * (r.big ? .23 : .16 + Math.random() * .06), sp = reduce ? .5 : 1;
+    const add = (vx, vy, col, o) => fwp.push(Object.assign({x: r.x, y: r.ty, vx: vx * sp, vy: vy * sp, t, life: 1.6 + Math.random() * .6, col, g: 40, dr: 2.2, z: 12 * fsc, ph: Math.random() * 6.28, tw: false}, o));
+    const [c1, c2] = FWPAL[r.pal];
+    if (r.kind === 'heart') {
+      const [h1, h2] = r.soft ? HEARTP[r.pal] : HEARTP[0], n = r.soft ? Math.round(34 + 34 * r.k) : 72, HR = r.soft ? Math.min(W, H) * .22 * r.k : R;
+      const ring = (m, q, cA, cB) => { for (let i = 0; i < m; i++) {
+        const [hx, hy] = heartAt(i / m);
+        add(hx * HR * 2.2 * q, hy * HR * 2.2 * q, i % 3 ? cA : cB, Object.assign({g: 10, dr: 2.2, soft: !!r.soft, life: r.soft ? 3.2 + Math.random() * .6 : 2.4 + Math.random() * .4, tw: true}, r.soft ? {z: 15 * fsc * (.66 + .34 * r.k)} : {}));
+      } };
+      ring(n, 1, h2, h1); if (r.k === 1) ring(26, .5, h1, '#fff1c9');
+    } else if (r.kind === 'ring') {
+      for (let i = 0; i < 50; i++) { const a = i / 50 * Math.PI * 2; add(Math.cos(a) * R * 2.2, Math.sin(a) * R * 2.2, c1); }
+      for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2 + .1; add(Math.cos(a) * R * 1.1, Math.sin(a) * R * 1.1, c2); }
+    } else if (r.kind === 'willow') {
+      for (let i = 0; i < 80; i++) { const a = Math.random() * 6.28, v = R * 2 * (.6 + Math.random() * .4); add(Math.cos(a) * v, Math.sin(a) * v, '#ffd451', {g: 70, dr: 1.7, life: 2.6 + Math.random() * .6, tw: true}); }
+      crackle();
+    } else {
+      for (let i = 0; i < 72; i++) { const a = Math.random() * 6.28, v = R * 2.2 * (.7 + Math.random() * .3); add(Math.cos(a) * v, Math.sin(a) * v, i % 4 ? c1 : c2, {tw: Math.random() < .3}); }
+    }
+    if (fwp.length > 1100) fwp.splice(0, fwp.length - 1100);
+    fwFlash.push({x: r.x, y: r.ty, t, a: r.soft ? .17 : .38, col: r.kind === 'heart' ? '#ff8fd0' : r.kind === 'willow' ? '#ffd451' : c1});
+    flash = Math.max(flash, r.soft ? .15 : .6);
+    if (!r.soft) boom(r.big); else if (state.music !== false) boom(true, r.first ? .4 : .13);
+  }
+  function drawFireworks(t, dt) {
+    const fsc = Math.max(.8, Math.min(1.5, Math.min(W, H) / 420));
+    fwFlash = fwFlash.filter(f => t - f.t < .6);
+    for (const f of fwFlash) { const k = (t - f.t) / .6, z = Math.min(W, H) * 1.1; g.globalAlpha = f.a * (1 - k) ** 2; g.drawImage(spr.glow[f.col], f.x - z / 2, f.y - z / 2, z, z); }
+    for (const r of rockets) {
+      if (t < r.at) continue;
+      const p = Math.min(1, (t - r.at) / r.dur);
+      for (let j = 6; j >= 0; j--) {
+        const pj = Math.max(0, p - j * .035), y = r.y0 + (r.ty - r.y0) * (1 - (1 - pj) ** 2.2), z = (j ? 5 : 8) * fsc;
+        g.globalAlpha = (1 - j / 7) * .85; g.drawImage(spr.glow['#fff1c9'], r.x + Math.sin((t - r.at) * 9 - j) * 1.2 - z / 2, y - z / 2, z, z);
+      }
+      if (p >= 1) { r.done = true; explode(r, t); }
+    }
+    rockets = rockets.filter(r => !r.done);
+    fwp = fwp.filter(p => t - p.t < p.life);
+    for (const p of fwp) {
+      const k = (t - p.t) / p.life, dk = Math.exp(-p.dr * dt);
+      p.vx *= dk; p.vy = p.vy * dk + p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+      let a = p.soft ? Math.min(1, (1 - k) * 2.2) : (1 - k) ** 1.2;
+      if (p.tw && k > (p.soft ? .62 : .45)) a *= Math.sin(t * 38 + p.ph) > -.2 ? 1 : .15;
+      const z = p.z * (1.1 - k * .5);
+      g.globalAlpha = a * .45; g.drawImage(spr.glow[p.col], p.x - p.vx * .05 - z / 2, p.y - p.vy * .05 - z / 2, z, z);
+      g.globalAlpha = a; g.drawImage(spr.glow[p.col], p.x - z / 2, p.y - z / 2, z, z);
+      if (p.soft) { const c = z * .3; g.drawImage(spr.core[p.col], p.x - c / 2, p.y - c / 2, c, c); }
+      if (k < .2) { const z2 = z * .55; g.globalAlpha = 1 - k / .2; g.drawImage(spr.glow['#fff1c9'], p.x - z2 / 2, p.y - z2 / 2, z2, z2); }
+    }
+  }
+  let noiseBuf = null;
+  function noise() {
+    if (!noiseBuf) { const n = Math.floor(actx.sampleRate * 1.2); noiseBuf = actx.createBuffer(1, n, actx.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; }
+    const src = actx.createBufferSource(); src.buffer = noiseBuf; return src;
+  }
+  function boom(big, vol = 1) {
+    if (!actx || actx.state !== 'running') return;
+    try {
+      const now = actx.currentTime, src = noise(), lp = actx.createBiquadFilter(), gn = actx.createGain();
+      lp.type = 'lowpass'; lp.frequency.setValueAtTime(big ? 1000 : 1500, now); lp.frequency.exponentialRampToValueAtTime(110, now + .8);
+      gn.gain.setValueAtTime(.0001, now); gn.gain.exponentialRampToValueAtTime((big ? .55 : .35) * vol, now + .012); gn.gain.exponentialRampToValueAtTime(.0001, now + 1.1);
+      src.connect(lp).connect(gn).connect(actx.destination); src.start(now, Math.random() * .1); src.stop(now + 1.15);
+      const o = actx.createOscillator(), og = actx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(120, now); o.frequency.exponentialRampToValueAtTime(42, now + .35);
+      og.gain.setValueAtTime(.0001, now); og.gain.exponentialRampToValueAtTime((big ? .35 : .22) * vol, now + .01); og.gain.exponentialRampToValueAtTime(.0001, now + .45);
+      o.connect(og).connect(actx.destination); o.start(now); o.stop(now + .5);
+    } catch (e) {}
+  }
+  function crackle() {
+    if (!actx || actx.state !== 'running') return;
+    try {
+      const now = actx.currentTime, hp = actx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 2500; hp.connect(actx.destination);
+      for (let i = 0; i < 26; i++) {
+        const at = now + .7 + Math.random() * 1.6, src = noise(), gn = actx.createGain();
+        gn.gain.setValueAtTime(.0001, at); gn.gain.exponentialRampToValueAtTime(.06 + Math.random() * .05, at + .002); gn.gain.exponentialRampToValueAtTime(.0001, at + .03);
+        src.connect(gn).connect(hp); src.start(at, Math.random()); src.stop(at + .04);
+      }
+    } catch (e) {}
+  }
+
+  // ---------- กล่องดนตรี: We Wish You a Merry Christmas (เพลงพื้นบ้าน หมดลิขสิทธิ์แล้ว) ----------
+  // ทำนอง: [โน้ต MIDI, จำนวนจังหวะ] จังหวะ 3/4 คีย์ G
+  const BEAT = 0.46;
+  const MELODY = [[74, 1],
+    [79, 1], [79, .5], [81, .5], [79, .5], [78, .5], [76, 1], [76, 1], [76, 1],
+    [81, 1], [81, .5], [83, .5], [81, .5], [79, .5], [78, 1], [74, 1], [74, 1],
+    [83, 1], [83, .5], [84, .5], [83, .5], [81, .5], [79, 1], [76, 1], [74, .5], [74, .5],
+    [76, 1], [81, 1], [78, 1], [79, 3]];
+  // คอร์ดประกอบ: แต่ละห้องมี 3 จังหวะ
+  const CHORDS = [
+    [[55], [59, 62], [59, 62]], [[48, 60], [64, 67], [64, 67]], [[57], [61, 67], [61, 67]], [[50, 62], [66, 69], [66, 69]],
+    [[59], [63, 69], [63, 66]], [[52, 64], [67, 71], [60, 64]], [[48, 60], [62], [60, 66]], [[55, 67], [62, 71], null]];
+  const LOOP = (1 + CHORDS.length * 3 + 3) * BEAT;
+  let mus = null, verb = null, musHeld = false;
+
+  function pluck(dest, m, at, vol, len) {
+    const f = 440 * 2 ** ((m - 69) / 12);
+    for (const [mul, v, d] of [[1, vol, len], [2, vol * 0.16, len * 0.4], [4.02, vol * 0.07, 0.16]]) {
+      const o = actx.createOscillator(), gn = actx.createGain();
+      o.type = 'sine'; o.frequency.value = f * mul;
+      gn.gain.setValueAtTime(0.0001, at); gn.gain.exponentialRampToValueAtTime(v, at + 0.004);
+      gn.gain.exponentialRampToValueAtTime(0.0001, at + d);
+      o.connect(gn).connect(dest); o.start(at); o.stop(at + d + 0.05);
+    }
+  }
+  function playLoop(dest, T) {
+    let b = 0;
+    for (const [m, d] of MELODY) { pluck(dest, m, T + b * BEAT, 0.2, Math.max(1, d * BEAT * 2.4)); b += d; }
+    CHORDS.forEach((bar, k) => bar.forEach((ns, q) => ns && ns.forEach(m => pluck(dest, m, T + (1 + k * 3 + q) * BEAT, q ? 0.05 : 0.08, 1.2))));
+  }
+  function startMusic() {
+    if (mus) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+      actx.resume();
+      if (!verb) {
+        const len = Math.floor(actx.sampleRate * 1.8), buf = actx.createBuffer(2, len, actx.sampleRate);
+        for (let c = 0; c < 2; c++) { const d = buf.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 3; }
+        verb = actx.createConvolver(); verb.buffer = buf;
+        const wet = actx.createGain(); wet.gain.value = 0.32; verb.connect(wet).connect(actx.destination);
+      }
+      const master = actx.createGain(), now = actx.currentTime;
+      master.gain.setValueAtTime(0.0001, now); master.gain.exponentialRampToValueAtTime(1, now + 0.4);
+      master.connect(actx.destination); master.connect(verb);
+      mus = {master, next: now + 0.15};
+      const tick = () => {
+        if (!mus || actx.state !== 'running') return;
+        if (mus.next < actx.currentTime) mus.next = actx.currentTime + 0.1;
+        while (mus.next < actx.currentTime + 1.5) { playLoop(mus.master, mus.next); mus.next += LOOP; }
+      };
+      mus.timer = setInterval(tick, 300); tick();
+    } catch (e) { mus = null; }
+    showMusic();
+  }
+  function stopMusic() {
+    if (!mus) return;
+    const {master, timer} = mus, now = actx.currentTime;
+    mus = null; clearInterval(timer);
+    master.gain.cancelScheduledValues(now); master.gain.setValueAtTime(Math.max(0.0001, master.gain.value), now);
+    master.gain.exponentialRampToValueAtTime(0.0001, now + 0.5);
+    setTimeout(() => master.disconnect(), 700);
+    showMusic();
+  }
+  function showMusic() {
+    const on = !!mus || musHeld;
+    $('mus').textContent = on ? '♪ หยุดเพลง' : '♪ เปิดเพลง';
+    $('mus').setAttribute('aria-pressed', String(on));
+    $('mus').classList.toggle('on', on);
+    $('mus').classList.toggle('nudge', state.music === null);
+  }
+  // แตะครั้งแรกที่ต้นไม้หรือกล่องของขวัญ = เปิดเพลงให้เลย (ถ้ายังไม่เคยกดหยุดเอง)
+  function autoMusic() { if (state.music === null || (state.music && !mus && !musHeld)) { state.music = true; store.set('pn-music', true); if (state.modal !== 1) startMusic(); else musHeld = true; showMusic(); } }
+  $('mus').addEventListener('click', () => {
+    if (mus || musHeld) { musHeld = false; stopMusic(); state.music = false; }
+    else { startMusic(); state.music = true; }
+    store.set('pn-music', state.music); showMusic();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!actx) return;
+    if (document.hidden) actx.suspend(); else actx.resume();
+  });
+
+  // ---------- สัมผัส ----------
+  const at = e => { const r = cv.getBoundingClientRect(); ptr.x = e.clientX - r.left; ptr.y = e.clientY - r.top; };
+  cv.addEventListener('pointermove', e => { at(e); ptr.on = e.pointerType === 'mouse' || e.buttons > 0 || e.pressure > 0; });
+  cv.addEventListener('pointerdown', e => {
+    at(e); ptr.on = true; flash = 1; autoMusic();
+    if (Math.hypot(ptr.x - moon.x, ptr.y - moon.y) < moon.r * 1.25 + 14) moonTap(); else chime(ptr.x / W);
+    const cols5 = ['#fff3d6', '#ff9ecb', '#ff5d6c', '#9fd8ff', '#ffd451'];
+    for (let n = 0; n < 16; n++) { const a = Math.random() * 6.28, v = 40 + Math.random() * 100; sparks.push({x: ptr.x, y: ptr.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 30, t: performance.now() / 1000, col: cols5[n % 5]}); }
+    for (const o of orns) if (Math.hypot(o.xc - ptr.x, o.yc - ptr.y) < cw * 9) o.kick = .4;
+  });
+  for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) cv.addEventListener(ev, () => { ptr.on = false; });
+  cv.addEventListener('contextmenu', e => e.preventDefault());
+
+  $('replay').addEventListener('click', () => {
+    t0 = performance.now() / 1000; merryShown = false; giftsShown = false; starLit = false; conf = [];
+    sleigh = null; trail = []; passN = 0; nextHeart = 0;
+    $('merry').classList.remove('on'); stage.classList.remove('gin', 'star');
+  });
+
+  // ---------- การ์ด ----------
+  const veil = $('veil');
+  let opener = null;
+  function openCard(i, btn) {
+    opener = btn || giftBtns[i];
+    markOpened(i);
+    state.modal = i;
+    [0, 1, 2].forEach(n => { $('c' + n).hidden = n !== i; });
+    if (i === 0) loadPhoto();
+    veil.classList.toggle('dk', i === 0);
+    if (i === 0) openGlobe();
+    if (i === 2) renderWish();
+    if (i === 1 && mus) { stopMusic(); musHeld = true; showMusic(); }
+    if (i === 1) { resetJuke(); $('c1').classList.remove('vid'); $('yt').hidden = true; $('yt').classList.remove('yt-in'); }
+    veil.classList.add('on');
+    if (i === 1 && needYT()) makePlayer();
+    chime(0.5 + i * 0.2);
+    setTimeout(() => { const f = $('c' + i).querySelector(i === 2 && !state.coupon ? 'textarea' : i === 1 ? '.coin' : '.close'); f && f.focus({preventScroll: true}); }, 60);
+  }
+  // รูปโหลดด้วยสคริปต์ ไม่ใส่ไว้ใน HTML ตรงๆ เวลาแชร์ลิงก์จะได้ไม่เอารูปนี้ไปโชว์
+  function loadPhoto() { const im = $('polImg'); if (!im.getAttribute('src')) im.src = im.dataset.src; }
+  // ---------- ลูกแก้วหิมะ (พิกัดในลูกแก้ว 300x300) ----------
+  const globe = $('globe'), gs = $('gsnow'), gx = gs.getContext('2d');
+  let gfl = [], whirl = 0, gLast = 0, gRun = false;
+  const gTop = x => 150 - Math.sqrt(Math.max(0, 146 * 146 - (x - 150) ** 2));
+  function gStir(p) {
+    whirl = 1;
+    for (const f of gfl) {
+      if (f.y > 215 || Math.random() < .35) { f.x = 40 + Math.random() * 220; f.y = 215 + Math.random() * 40; }
+      f.vx = (Math.random() - .5) * 460 * p; f.vy = -(60 + Math.random() * 330) * p;
+    }
+  }
+  function openGlobe() {
+    globe.classList.remove('dev', 'shk'); void globe.offsetWidth; globe.classList.add('dev');
+    const sc = Math.min(3, window.devicePixelRatio || 1);
+    gs.width = gs.height = 300 * sc; gx.setTransform(sc, 0, 0, sc, 0, 0);
+    gfl = Array.from({length: 210}, (_, n) => { const x = 20 + Math.random() * 260; return {x, y: gTop(x) + Math.random() * 200, vx: 0, vy: 0, s: n % 6 ? 2.6 + Math.random() * 3.4 : 7 + Math.random() * 5, ph: Math.random() * 6.28, au: n % 9 === 0}; });
+    if (!reduce) gStir(1);
+    if (!gRun) { gRun = true; gLast = performance.now(); requestAnimationFrame(gFrame); }
+  }
+  function gFrame(now) {
+    if (state.modal !== 0) { gRun = false; return; }
+    const dt = Math.min(.05, (now - gLast) / 1000), t = now / 1000; gLast = now;
+    whirl *= Math.exp(-dt * .5);
+    gx.clearRect(0, 0, 300, 300);
+    for (const f of gfl) {
+      const dx = f.x - 150, dy = f.y - 140, r = Math.hypot(dx, dy) || 1, w = whirl * whirl * 210 * (.4 + .6 * Math.sin(f.ph * 3 + t));
+      const tx = Math.sin(t * .9 + f.ph) * 9 - dy / r * w, ty = 13 + f.s * 2.6 + dx / r * w - whirl * 34, k = Math.min(1, dt * (1.6 + whirl));
+      f.vx += (tx - f.vx) * k; f.vy += (ty - f.vy) * k;
+      f.x += f.vx * dt; f.y += f.vy * dt;
+      const ex = f.x - 150, ey = f.y - 150, er = Math.hypot(ex, ey);
+      if (f.y > 256) {
+        if (whirl > .25) { f.y = 256; f.vy = -Math.abs(f.vy) * .6 - 40 * whirl; }
+        else { f.x = 40 + Math.random() * 220; f.y = gTop(f.x); f.vx = f.vy = 0; }
+      } else if (er > 146) { f.x = 150 + ex / er * 146; f.y = 150 + ey / er * 146; f.vx *= -.4; f.vy *= -.4; }
+      if (f.au) { const z = f.s * 2.6 * (.6 + .4 * Math.sin(t * 6 + f.ph)); gx.globalAlpha = .35 + .6 * whirl; gx.drawImage(spr.flare, f.x - z / 2, f.y - z / 2, z, z); }
+      else { gx.globalAlpha = f.s > 5.5 ? .7 : .92; gx.drawImage(spr.flake, f.x - f.s / 2, f.y - f.s / 2, f.s, f.s); }
+    }
+    if (reduce) { gRun = false; return; }
+    requestAnimationFrame(gFrame);
+  }
+  globe.addEventListener('click', () => {
+    [.45, .7, .95].forEach((v, k) => setTimeout(() => chime(v), k * 80));
+    if (reduce) return;
+    globe.classList.remove('dev', 'shk'); void globe.offsetWidth; globe.classList.add('shk');
+    gStir(1);
+  });
+  function closeCard() {
+    if (state.modal < 0) return;
+    veil.classList.remove('on');
+    if (state.modal === 1) { resetJuke(); ytStop(); }
+    if (state.modal === 1 && musHeld) { musHeld = false; startMusic(); }
+    state.modal = -1;
+    opener && opener.focus({preventScroll: true});
+  }
+  veil.addEventListener('click', e => { if (e.target === veil || e.target.closest('[data-close]')) closeCard(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeCard(); });
+
+  // ---------- ตู้เพลง: ลากเหรียญใส่ช่อง (หรือแตะเหรียญ) แล้วแผ่นเสียงหมุน ----------
+  const juke = $('juke'), coin = $('coin');
+  let inserting = false, drag = null, crk = null;
+  (function buildJuke() {
+    const P = (a, r) => `${(120 + r * Math.cos(a)).toFixed(1)} ${(120 + r * Math.sin(a)).toFixed(1)}`;
+    const out = [], inn = [], N = 60;
+    for (let n = 0; n <= N; n++) {
+      const u = n / N, a = (201 + u * 138) * Math.PI / 180, tp = Math.sin(Math.PI * u) ** .55;
+      const ro = 109 + 5 * tp, th = tp * (5 + 9 * Math.abs(Math.sin(u * Math.PI * 7)) ** 3);
+      out.push(P(a, ro)); inn.push(P(a, ro - th));
+    }
+    $('jkSnow').setAttribute('d', `M${out.join(' L')} L${inn.reverse().join(' L')} Z`);
+    const BC = ['#ff5d6c', '#57c27d', '#ffd451'], pts = [];
+    for (const y of [172, 150, 128]) pts.push([37, y]);
+    for (let a = 192; a <= 348.5; a += 13) { const r = a * Math.PI / 180; pts.push([120 + 83 * Math.cos(r), 122 + 83 * Math.sin(r)]); }
+    for (const y of [128, 150, 172]) pts.push([203, y]);
+    $('jkBulbs').innerHTML = pts.map(([x, y], k) => {
+      const X = x.toFixed(1), Y = y.toFixed(1), c = BC[k % 3];
+      return `<g class="bl" style="--k:${k}"><circle class="bh" cx="${X}" cy="${Y}" r="9.5" fill="${c}"/><circle cx="${X}" cy="${Y}" r="5.2" fill="${c}" stroke="#fff3d6" stroke-width=".8"/><circle cx="${(x - 1.7).toFixed(1)}" cy="${(y - 1.7).toFixed(1)}" r="1.5" fill="#fff" opacity=".85"/></g>`;
+    }).join('');
+    let gr = '';
+    for (let x = 42; x <= 96; x += 9) gr += `<rect x="${x}" y="288" width="4.5" height="16" rx="2.25"/><rect x="${240 - x - 4.5}" y="288" width="4.5" height="16" rx="2.25"/>`;
+    $('jkGrill').innerHTML = gr;
+    $('jkStar').setAttribute('d', starPath(120, -5, 14, 6));
+    $('jkLblStar').setAttribute('d', starPath(0, -5, 4, 1.8));
+    $('slStar').setAttribute('d', starPath(0, 0, 6.6, 2.9));
+  })();
+
+  function clink() {
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume();
+      const now = actx.currentTime;
+      [[0, 1], [.11, .55], [.19, .3]].forEach(([d, v]) => [2637, 3951, 5590].forEach((f, j) => {
+        const o = actx.createOscillator(), gn = actx.createGain();
+        o.type = 'sine'; o.frequency.value = f * (1 + d * .02);
+        gn.gain.setValueAtTime(0.0001, now + d); gn.gain.exponentialRampToValueAtTime(.09 * v / (j + 1), now + d + .003);
+        gn.gain.exponentialRampToValueAtTime(0.0001, now + d + .32 - j * .08);
+        o.connect(gn).connect(actx.destination); o.start(now + d); o.stop(now + d + .4);
+      }));
+    } catch (e) {}
+  }
+  function clunk() {
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume();
+      const now = actx.currentTime, len = Math.floor(actx.sampleRate * 0.07), buf = actx.createBuffer(1, len, actx.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 4;
+      const src = actx.createBufferSource(), bp = actx.createBiquadFilter(), gn = actx.createGain();
+      src.buffer = buf; bp.type = 'bandpass'; bp.frequency.value = 1800; bp.Q.value = 0.8; gn.gain.value = 0.45;
+      src.connect(bp).connect(gn).connect(actx.destination); src.start(now);
+      const o = actx.createOscillator(), og = actx.createGain();
+      o.frequency.setValueAtTime(150, now); o.frequency.exponentialRampToValueAtTime(60, now + 0.12);
+      og.gain.setValueAtTime(0.22, now); og.gain.exponentialRampToValueAtTime(0.0001, now + 0.15);
+      o.connect(og).connect(actx.destination); o.start(now); o.stop(now + 0.2);
+    } catch (e) {}
+  }
+  // เสียงแผ่นเสียงแตกเปาะแปะเบาๆ ระหว่างหมุน
+  function crackle(on) {
+    try {
+      if (!on) {
+        if (crk) { const c = crk; crk = null; c.g.gain.setTargetAtTime(0, actx.currentTime, .08); setTimeout(() => { try { c.s.stop(); } catch (e) {} }, 500); }
+        return;
+      }
+      if (crk) return;
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume();
+      const len = actx.sampleRate * 3, buf = actx.createBuffer(1, len, actx.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) {
+        d[i] += (Math.random() * 2 - 1) * .01;
+        if (Math.random() < .0003) { const a = (.2 + Math.random() * .6) * (Math.random() < .5 ? -1 : 1); for (let k = 0; k < 30 && i + k < len; k++) d[i + k] += a * Math.exp(-k / 5); }
+      }
+      const s = actx.createBufferSource(), lp = actx.createBiquadFilter(), gn = actx.createGain();
+      s.buffer = buf; s.loop = true; lp.type = 'lowpass'; lp.frequency.value = 5000;
+      gn.gain.value = 0; gn.gain.setTargetAtTime(.35, actx.currentTime + .1, .2);
+      s.connect(lp).connect(gn).connect(actx.destination); s.start();
+      crk = {s, g: gn};
+    } catch (e) {}
+  }
+  const slotC = () => { const r = $('slot').getBoundingClientRect(); return {x: r.left + r.width / 2, y: r.top + r.height / 2}; };
+  const coinOff = () => { const v = (coin.style.translate || '0px 0px').split(' ').map(parseFloat); return [v[0] || 0, v[1] || 0]; };
+  coin.addEventListener('pointerdown', e => {
+    if (inserting) return;
+    e.preventDefault();
+    try { coin.setPointerCapture(e.pointerId); } catch (er) {}
+    const [ox, oy] = coinOff();
+    drag = {id: e.pointerId, sx: e.clientX - ox, sy: e.clientY - oy, x0: e.clientX, y0: e.clientY, moved: false};
+    coin.classList.add('drag');
+  });
+  coin.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) > 6) drag.moved = true;
+    coin.style.translate = `${e.clientX - drag.sx}px ${e.clientY - drag.sy}px`;
+  });
+  const endDrag = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = drag; drag = null; coin.classList.remove('drag');
+    if (e.type === 'pointercancel') { coin.style.translate = ''; return; }
+    const r = coin.getBoundingClientRect(), s = slotC();
+    if (!d.moved || Math.hypot(r.left + r.width / 2 - s.x, r.top + r.height / 2 - s.y) < 75) insertCoin();
+    else coin.style.translate = '';
+  };
+  coin.addEventListener('pointerup', endDrag);
+  coin.addEventListener('pointercancel', endDrag);
+  coin.addEventListener('click', e => { if (e.detail === 0) insertCoin(); });
+  $('jk').addEventListener('click', () => {
+    if (!juke.classList.contains('playing')) { insertCoin(); return; }
+    if (cur < 0 || useYT(cur)) return;
+    if (au.paused) pvPlay(); else au.pause();
+  });
+
+  function insertCoin() {
+    if (inserting || juke.classList.contains('playing')) return;
+    inserting = true;
+    const hadFocus = document.activeElement === coin;
+    const r = coin.getBoundingClientRect(), s = slotC(), [ox, oy] = coinOff();
+    coin.classList.remove('drag'); coin.classList.add('in');
+    coin.style.translate = `${ox + s.x - (r.left + r.width / 2)}px ${oy + s.y - (r.top + r.height / 2)}px`;
+    clink();
+    const k = takePick();
+    if (!useYT(k)) pvPrime(k);
+    else if (ytMode !== 'fail' && !bad.has(k)) ytPlay(k);
+    setTimeout(() => { if (state.modal !== 1 || !inserting) return; coin.classList.add('gone'); }, reduce ? 0 : 520);
+    spinSlots(slot, () => { if (state.modal !== 1 || !inserting) return; coin.classList.add('gone'); startJuke(false, hadFocus); });
+  }
+  function startJuke(quiet, hadFocus) {
+    juke.classList.add('playing'); juke.classList.remove('hold');
+    if (slot < 0) slot = Math.floor(Math.random() * 4);
+    lightSlot(slot);
+    $('mqRun').textContent = `♪ Now playing · ช่อง ${SLOT_NAMES[slot]} · สำหรับ Panisara ♪`;
+    $('yt').href = 'https://www.youtube.com/watch?v=' + SONGS[Math.max(0, cur)].yt;
+    try { $('mqRun').style.setProperty('--mqw', `${-Math.ceil($('mqRun').getComputedTextLength()) - 8}px`); } catch (e) {}
+    if (!quiet) { clunk(); if (!ytOn && !pvOn) crackle(true); }
+    if (!state.tape) { state.tape = true; store.set('pn-tape', true); }
+    if (!useYT(cur)) {
+      $('c1').classList.remove('vid');
+      if (!quiet) pvPlay();
+      showYtLink(true);
+      if (hadFocus) $('yt').focus({preventScroll: true});
+      return;
+    }
+    if (ytMode === 'fail' || bad.has(cur)) { $('c1').classList.remove('vid'); showYtLink(); if (hadFocus) $('yt').focus({preventScroll: true}); return; }
+    if (!$('yt').hidden) $('yt').hidden = true;
+    if (!wantPlay || want !== cur) { ytPlay(cur); makePlayer(); }
+    $('c1').classList.add('vid');
+    askLater();
+    if (hadFocus) $('c1').querySelector('.close').focus({preventScroll: true});
+  }
+  function resetJuke() {
+    juke.classList.remove('playing', 'hold'); crackle(false);
+    pvOn = false; $('tapPlay').hidden = true;
+    if (!au.paused) au.pause();
+    clearTimeout(rouT); lightSlot(-1);
+    inserting = false; drag = null;
+    coin.className = 'coin'; coin.style.translate = '';
+  }
+
+  // ---------- เพลงจริงจาก YouTube ในตู้เพลง (ถ้าเปิดไม่ได้ จะมีปุ่ม "ฟังใน YouTube" แทน) ----------
+  // เพลงลับ สุ่มแบบไม่ซ้ำ: หยอดครบทุกเพลงก่อนถึงจะวนซ้ำ (หน้าตู้มี 4 ช่อง ไฟสุ่มหยุดช่องไหนก็ได้)
+  // pv = เพลงตัวอย่าง 30 วิจาก Apple Music (ไม่มีโฆษณา) ถ้าไม่มี pv จะเล่นจาก YouTube แทน
+  const SONGS = [
+    // Proud - fellow fellow
+    {yt: '9uZF7BlUQPE', pv: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a9/f9/72/a9f9720c-fd9c-6f3a-64a6-f730f5145258/mzaf_16147158376578072569.plus.aac.p.m4a'},
+    // เหมือนเคย - บอย โกสิยพงษ์
+    {yt: 'uD1QYPbbL5M', pv: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2a/72/df/2a72df03-03a4-dc14-31a5-a90aba9804b2/mzaf_10492344252489347104.plus.aac.p.m4a'},
+    // ร่มสีเทา - วัชราวลี
+    {yt: 'VHOrkm2gxHI', pv: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e6/36/f8/e636f887-c372-8000-d1a3-a51fd5ebe6d2/mzaf_9483149728601678816.plus.aac.p.m4a'},
+    // Best Part - Daniel Caesar & H.E.R.
+    {yt: 'hKgl5-lkT8U', pv: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/52/e4/4f/52e44f76-2397-114f-e749-ea7b9cd18a3c/mzaf_7907771188147988307.plus.aac.p.m4a'}];
+  const pvBad = new Set();
+  const useYT = k => !SONGS[k].pv || pvBad.has(k);
+  const needYT = () => SONGS.some((_, n) => useYT(n));
+  const au = new Audio();
+  au.preload = 'auto';
+  let pvOn = false;
+  // แตะเหรียญ = ปลดล็อกเสียงของมือถือไว้ก่อน แล้วค่อยเล่นจริงตอนไฟวิ่งหยุด
+  function pvPrime(k) {
+    try {
+      if (au.getAttribute('src') !== SONGS[k].pv) au.src = SONGS[k].pv;
+      const pr = au.play(); if (pr && pr.catch) pr.catch(() => {});
+      au.pause();
+    } catch (e) {}
+  }
+  function pvPlay() {
+    if (cur < 0 || state.modal !== 1) return;
+    try {
+      if (au.getAttribute('src') !== SONGS[cur].pv) au.src = SONGS[cur].pv;
+      else if (au.ended || au.currentTime > 0 && !juke.classList.contains('hold')) au.currentTime = 0;
+      const pr = au.play();
+      if (pr && pr.catch) pr.catch(er => { if (er && er.name === 'NotAllowedError' && state.modal === 1 && juke.classList.contains('playing')) $('tapPlay').hidden = false; });
+    } catch (e) {}
+  }
+  au.addEventListener('playing', () => {
+    if (state.modal !== 1 || !juke.classList.contains('playing')) { au.pause(); return; }
+    pvOn = true; $('tapPlay').hidden = true; crackle(false); juke.classList.remove('hold');
+  });
+  au.addEventListener('pause', () => { if (!au.ended && juke.classList.contains('playing') && !useYT(cur)) juke.classList.add('hold'); });
+  au.addEventListener('ended', () => { pvOn = false; if (state.modal === 1) resetJuke(); });
+  au.addEventListener('error', () => {
+    if (!au.getAttribute('src')) return;
+    const k = SONGS.findIndex(x => x.pv === au.getAttribute('src'));
+    if (k < 0 || pvBad.has(k)) return;
+    pvBad.add(k); pvOn = false;
+    // เพลงตัวอย่างโหลดไม่ได้ ใช้ YouTube แทน
+    if (k === cur && state.modal === 1 && juke.classList.contains('playing')) {
+      $('yt').hidden = true;
+      if (ytMode === 'fail') { showYtLink(); return; }
+      $('c1').classList.add('vid'); ytPlay(k); makePlayer(); askLater();
+    }
+  });
+  const SLOT_NAMES = ['A1', 'A2', 'B1', 'B2'], ORDER = [0, 1, 3, 2];
+  const slotEls = [...document.querySelectorAll('#jk .sl')];
+  let bag = [], lastSong = -1, cur = -1, slot = -1, rouT = 0;
+  const bad = new Set();
+  function takePick() {
+    if (!bag.length) {
+      bag = SONGS.map((_, n) => n);
+      for (let n = bag.length - 1; n > 0; n--) { const j = Math.floor(Math.random() * (n + 1)); [bag[n], bag[j]] = [bag[j], bag[n]]; }
+      if (bag[0] === lastSong) bag.push(bag.shift());
+    }
+    cur = lastSong = bag.shift();
+    slot = slot < 0 ? Math.floor(Math.random() * 4) : (slot + 1 + Math.floor(Math.random() * 3)) % 4;
+    store.set('pn-bag', {bag, last: lastSong});
+    return cur;
+  }
+  function peekPick() { return bag.length ? bag[0] : (lastSong === 0 ? 1 : 0); }
+  function lightSlot(k) { slotEls.forEach((g, n) => g.classList.toggle('on', n === k)); }
+  function tick(hi) {
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume();
+      const now = actx.currentTime, o = actx.createOscillator(), gn = actx.createGain();
+      o.type = 'triangle'; o.frequency.value = hi ? 1568 : 1175;
+      gn.gain.setValueAtTime(0.0001, now); gn.gain.exponentialRampToValueAtTime(hi ? .12 : .06, now + .004);
+      gn.gain.exponentialRampToValueAtTime(0.0001, now + (hi ? .5 : .06));
+      o.connect(gn).connect(actx.destination); o.start(now); o.stop(now + .55);
+    } catch (e) {}
+  }
+  // ไฟวิ่งวนช่อง A1 → A2 → B2 → B1 ช้าลงเรื่อยๆ แล้วหยุดที่ช่องที่สุ่มได้
+  function spinSlots(k, done) {
+    clearTimeout(rouT);
+    if (reduce) { lightSlot(k); done(); return; }
+    const D = [0, 55, 60, 70, 80, 95, 115, 140, 170, 210, 250];
+    let pos = ((ORDER.indexOf(k) - (D.length - 1)) % 4 + 4) % 4, i = 0;
+    const step = () => {
+      lightSlot(ORDER[pos]);
+      const last = i === D.length - 1;
+      tick(last);
+      if (last) { rouT = setTimeout(done, 280); return; }
+      i++; pos = (pos + 1) % 4;
+      rouT = setTimeout(step, D[i]);
+    };
+    step();
+  }
+  let ytMode = 'try', ytApi = null, ytp = null, ytReady = false, wantPlay = false, ytOn = false, askT = 0, want = -1, ytCur = '';
+  function loadYT() {
+    if (ytApi) return ytApi;
+    ytApi = new Promise((res, rej) => {
+      if (window.YT && window.YT.Player) { res(window.YT); return; }
+      const prev = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => { try { prev && prev(); } catch (e) {} res(window.YT); };
+      const sc = document.createElement('script');
+      sc.src = 'https://www.youtube.com/iframe_api'; sc.async = true;
+      sc.onerror = () => rej(new Error('yt'));
+      document.head.appendChild(sc);
+      setTimeout(() => rej(new Error('yt timeout')), 15000);
+    });
+    ytApi.catch(ytFail);
+    return ytApi;
+  }
+  function makePlayer() {
+    if (ytMode === 'fail' || ytp) return;
+    loadYT().then(YT => {
+      if (ytp || ytMode === 'fail') return;
+      const vars = {playsinline: 1, rel: 0};
+      ytCur = SONGS[want >= 0 ? want : peekPick()].yt;
+      if (/^https?:$/.test(location.protocol)) vars.origin = location.origin;
+      try {
+        ytp = new YT.Player('ytp', {
+          videoId: ytCur, width: '100%', height: '100%', playerVars: vars,
+          events: {
+            onReady: () => { ytReady = true; if (wantPlay && state.modal === 1) { ytPlay(want); askLater(); } },
+            onStateChange: e => ytState(e.data),
+            onError: () => songFail()
+          }
+        });
+      } catch (e) { ytFail(); }
+    }, () => {});
+  }
+  function ytPlay(k) {
+    wantPlay = true; want = k;
+    if (!ytp || !ytReady || k < 0) return;
+    try {
+      if (ytCur === SONGS[k].yt) { if (ytp.getCurrentTime() > 1) ytp.seekTo(0, true); ytp.playVideo(); }
+      else { ytCur = SONGS[k].yt; ytp.loadVideoById(ytCur); }
+    } catch (e) {}
+  }
+  // เพลงไหนเจ้าของไม่ให้เล่นบนเว็บอื่น เพลงนั้นจะขึ้นปุ่ม "ฟังใน YouTube" แทน
+  function songFail() {
+    const k = SONGS.findIndex(x => x.yt === ytCur);
+    if (k >= 0) bad.add(k);
+    if (k !== cur) return;
+    wantPlay = false; ytOn = false; clearTimeout(askT); askOff();
+    $('c1').classList.remove('vid');
+    if (state.modal === 1 && juke.classList.contains('playing')) showYtLink();
+  }
+  function ytStop() {
+    wantPlay = false; ytOn = false; clearTimeout(askT); askOff();
+    $('c1').classList.remove('vid');
+    if (ytp && ytReady && ytMode !== 'fail') try { ytp.pauseVideo(); } catch (e) {}
+  }
+  // บางมือถือ (เช่น iPhone) ไม่ยอมให้เพลงเริ่มเอง ต้องแตะที่จอวิดีโอเองหนึ่งครั้ง
+  function askLater() {
+    clearTimeout(askT);
+    askT = setTimeout(() => {
+      if (state.modal !== 1 || !wantPlay || !ytp || !ytReady) return;
+      let st = -1; try { st = ytp.getPlayerState(); } catch (e) {}
+      if (st !== 1 && st !== 3) { $('ythint').hidden = false; $('ytscr').classList.add('ask'); }
+    }, 1800);
+  }
+  function askOff() { $('ythint').hidden = true; $('ytscr').classList.remove('ask'); }
+  function ytState(s) {
+    ytOn = s === 1;
+    if (state.modal !== 1 || ytMode === 'fail') { if (s === 1) try { ytp.pauseVideo(); } catch (e) {} return; }
+    if (s === 1) { const k = SONGS.findIndex(x => x.yt === ytCur); if (k >= 0) cur = k; }
+    if (s === 1) {
+      wantPlay = true; clearTimeout(askT); askOff(); crackle(false); juke.classList.remove('hold');
+      if (!juke.classList.contains('playing') && !inserting) { inserting = true; coin.className = 'coin gone'; startJuke(true); }
+    } else if (s === 2) {
+      if (juke.classList.contains('playing')) juke.classList.add('hold');
+    } else if (s === 0) {
+      wantPlay = false; resetJuke();
+    }
+  }
+  function ytFail() {
+    if (ytMode === 'fail') return;
+    ytMode = 'fail'; wantPlay = false; clearTimeout(askT); askOff();
+    $('c1').classList.remove('vid');
+    if (state.modal === 1 && juke.classList.contains('playing')) showYtLink();
+  }
+  function showYtLink(full) {
+    $('yt').textContent = full ? 'ฟังเต็มเพลง ▶' : 'ฟังใน YouTube';
+    if ($('yt').hidden) { $('yt').hidden = false; $('yt').classList.add('yt-in'); }
+    if (!full) crackle(true);
+  }
+
+  // คูปอง
+  function renderWish() {
+    $('ask').hidden = state.coupon; $('cpn').hidden = !state.coupon;
+    $('wish').value = state.wish;
+    $('tkw').textContent = state.wish;
+    sendWish();
+  }
+  // ออกคูปองแล้ว คำขอจะถูกส่งเข้า Google Form ของน้องกอล์ฟ (ส่งครั้งเดียวต่อคำขอ ถ้าเน็ตหลุดจะลองใหม่เอง)
+  const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSdaM49Jzr0hLXuMTS2BRac_fJ86VISAopz02GBug2fSSTc64w/formResponse';
+  const FORM_FIELD = 'entry.1305581484';
+  let sending = false, sendFail = false;
+  function sendWish() {
+    if (!state.coupon || !state.wish || sending) { showSent(); return; }
+    if (store.get('pn-sent', '') === state.wish) { showSent(); return; }
+    sending = true; sendFail = false; showSent();
+    const w = state.wish;
+    fetch(FORM, {method: 'POST', mode: 'no-cors', keepalive: true, body: new URLSearchParams({[FORM_FIELD]: 'Panisara: ' + w})})
+      .then(() => { store.set('pn-sent', w); }, () => { sendFail = true; })
+      .then(() => { sending = false; if (state.wish !== w) sendWish(); else showSent(); });
+  }
+  function showSent() {
+    const el = $('sent');
+    if (!state.coupon) { el.hidden = true; return; }
+    const ok = store.get('pn-sent', '') === state.wish;
+    el.hidden = false; el.classList.toggle('ok', ok);
+    el.textContent = ok ? 'ส่งถึงน้องกอล์ฟแล้ว ✓' : sending ? 'กำลังส่งให้น้องกอล์ฟ…' : 'ยังส่งไม่ได้ เน็ตอาจหลุด เดี๋ยวลองส่งใหม่ให้นะ';
+  }
+  addEventListener('online', () => { if (sendFail) sendWish(); });
+  $('wish').addEventListener('input', e => { state.wish = e.target.value; store.set('pn-wish', {wish: state.wish, coupon: state.coupon}); });
+  $('mk').addEventListener('click', () => {
+    const w = $('wish').value.trim();
+    if (!w) { $('wish').focus(); return; }
+    state.wish = w; state.coupon = true;
+    store.set('pn-wish', {wish: state.wish, coupon: true});
+    renderWish(); chime(0.85);
+  });
+  $('ed').addEventListener('click', () => { state.coupon = false; store.set('pn-wish', {wish: state.wish, coupon: false}); renderWish(); $('wish').focus(); });
+
+  // ---------- เริ่ม ----------
+  const ro = new ResizeObserver(() => layout());
+  ro.observe(stage);
+
+  const boot = d => {
+    const wish = store.get('pn-wish', null);
+    state.opened = store.get('pn-opened', []);
+    state.music = store.get('pn-music', null);
+    state.tape = store.get('pn-tape', false) === true;
+    const sb = store.get('pn-bag', null);
+    if (sb && Array.isArray(sb.bag)) {
+      bag = [...new Set(sb.bag)].filter(n => Number.isInteger(n) && n >= 0 && n < SONGS.length);
+      lastSong = Number.isInteger(sb.last) ? sb.last : -1;
+    }
+    if (wish) { state.wish = String(wish.wish || ''); state.coupon = !!wish.coupon; }
+    if (d && typeof d === 'object') {
+      if (Array.isArray(d.opened)) state.opened = d.opened;
+      if (typeof d.wish === 'string') state.wish = d.wish;
+      if (typeof d.coupon === 'boolean') state.coupon = d.coupon;
+    }
+    const mt = $('merry');
+    const sp = mt.textContent.indexOf(' ');
+    mt.innerHTML = [...mt.textContent].map((ch, n) => ch === ' ' ? '<span class="sp" aria-hidden="true"> </span>' : `<span aria-hidden="true" class="${n > sp ? 'w2' : ''}" style="--i:${n}">${ch}</span>`).join('');
+    syncGifts();
+    showMusic();
+    layout();
+    requestAnimationFrame(frame);
+    requestAnimationFrame(() => stage.classList.add('lit'));
+    setTimeout(loadPhoto, 2500);
+    if (d && d.modal >= 0 && d.modal <= 2) openCard(d.modal);
+  };
+  window.claude?.hot?.snapshot?.(() => state);
+  window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
